@@ -1,0 +1,111 @@
+﻿@model List<Web.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+
+        🛒 Giỏ hàng
+
+    </h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">
+
+            Giỏ hàng trống.
+
+        </div>
+    }
+    else
+    {
+        decimal total = 0;
+
+        <table class="table table-bordered align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Ảnh</th>
+                    <th>Tên</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+@foreach(var item in Model)
+{
+    decimal money = item.Price * item.Quantity;
+
+    total += money;
+
+    <tr>
+
+        <td width="120">
+
+            <img src="@item.ImageUrl"
+                 width="100"/>
+
+        </td>
+
+        <td>
+
+            @item.ProductName
+
+        </td>
+
+        <td>
+
+            @item.Price.ToString("N0")
+
+        </td>
+
+        <td>
+
+            @item.Quantity
+
+        </td>
+
+        <td>
+
+            @money.ToString("N0")
+
+        </td>
+
+    </tr>
+}
+
+            </tbody>
+
+        </table>
+
+        <h3 class="text-end text-danger">
+
+            Tổng tiền:
+
+            @total.ToString("N0") VNĐ
+
+        </h3>
+
+        <div class="text-end">
+
+            <a class="btn btn-success btn-lg">
+
+                Thanh toán
+
+            </a>
+
+        </div>
+
+    }
+
+</div>

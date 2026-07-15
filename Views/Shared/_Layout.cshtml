@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+@using Microsoft.AspNetCore.Http
+
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Web</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold"
+               asp-controller="Home"
+               asp-action="Index">
+
+                FlycamStore
+
+            </a>
+
+            <button class="navbar-toggler"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse"
+                 id="menu">
+
+                <ul class="navbar-nav me-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           asp-controller="Home"
+                           asp-action="Index">
+
+                            Trang chủ
+
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           asp-controller="Product"
+                           asp-action="Index">
+
+                            Sản phẩm
+
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link">
+
+                            Danh mục
+
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link">
+
+                            Liên hệ
+
+                        </a>
+                    </li>
+
+                </ul>
+
+                <form class="d-flex me-3">
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+
+                            <i class="bi bi-search"></i>
+
+                        </span>
+
+                        <form asp-controller="Home"
+      asp-action="Index"
+      method="get"
+      class="d-flex">
+
+    <input
+        type="text"
+        name="keyword"
+        class="form-control"
+        placeholder="Tìm flycam..." />
+
+    <button class="btn btn-warning ms-2">
+
+        🔍
+
+    </button>
+
+</form>
+
+                    </div>
+
+                </form>
+
+               <a id="cartButton"
+                   asp-controller="Cart"
+                   asp-action="Index"
+                   class="btn btn-outline-warning">
+
+                    🛒 Giỏ hàng
+
+                    <span id="cartCount"
+                          class="badge bg-danger">
+
+                        @Context.Session.GetInt32("CartCount")
+
+                    </span>
+
+                </a>
+
+               @{
+                    var userName = Context.Session.GetString("UserName");
+                }
+                <div class="text-center small text-secondary">
+
+    @Context.Session.GetString("Balance") VNĐ
+
+</div>
+
+                @if (string.IsNullOrEmpty(userName))
+                {
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn btn-warning">
+
+                        <i class="bi bi-person-circle"></i>
+                        Đăng nhập
+
+                    </a>
+                }
+                else
+                {
+                    <div class="dropdown">
+
+                        <button class="btn btn-warning dropdown-toggle"
+                                data-bs-toggle="dropdown">
+
+                            👤 @userName
+
+                        </button>
+
+                        <ul class="dropdown-menu">
+
+                            <li>
+
+                                <a class="dropdown-item"
+                                   asp-controller="Profile"
+                                   asp-action="Index">
+
+                                    Profile
+
+                                </a>
+                                @if (Context.Session.GetInt32("RoleId") == 1)
+                                {
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Admin"
+                                           asp-action="Index">
+                                            Quản trị
+                                        </a>
+                                    </li>
+                                }
+
+                            </li>
+
+                            <li>
+
+                                <a class="dropdown-item"
+                                   asp-controller="Account"
+                                   asp-action="Logout">
+
+                                    Đăng xuất
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+                }
+                <li>
+
+                <a class="dropdown-item"
+                   asp-controller="Admin"
+                   asp-action="Users">
+
+                Quản lý User
+
+                </a>
+
+                </li>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="bg-dark text-white mt-5">
+
+    <div class="container text-center p-4">
+
+        © 2026 FlycamStore
+
+        <br />
+
+        Hotline: 0909 999 999
+
+    </div>
+
+</footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+    <script>
+
+document.querySelectorAll(".add-cart-btn").forEach(btn=>{
+
+    btn.onclick=function(e){
+
+        e.preventDefault();
+
+        let card=this.closest(".card");
+
+        let img=card.querySelector("img");
+
+        let clone=img.cloneNode(true);
+
+        clone.style.position="fixed";
+        clone.style.left=img.getBoundingClientRect().left+"px";
+        clone.style.top=img.getBoundingClientRect().top+"px";
+        clone.style.width=img.offsetWidth+"px";
+        clone.style.height=img.offsetHeight+"px";
+        clone.style.transition="all .8s ease";
+        clone.style.zIndex=9999;
+
+        document.body.appendChild(clone);
+
+        let cart=document.getElementById("cartButton");
+
+        setTimeout(()=>{
+
+            clone.style.left=cart.getBoundingClientRect().left+"px";
+            clone.style.top=cart.getBoundingClientRect().top+"px";
+
+            clone.style.width="20px";
+            clone.style.height="20px";
+            clone.style.opacity=0;
+
+        },10);
+
+        setTimeout(()=>{
+
+            clone.remove();
+
+        },800);
+
+    }
+
+});
+
+</script>
+</body>
+</html>

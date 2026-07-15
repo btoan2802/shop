@@ -1,0 +1,93 @@
+﻿@model List<Web.Models.User>
+
+<h2 class="mb-4">Quản lý User</h2>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>ID</th>
+            <th>Họ tên</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Số dư</th>
+            <th>Trạng thái</th>
+            <th width="280">Thao tác</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+@foreach(var item in Model)
+{
+    <tr>
+
+        <td>@item.Id</td>
+
+        <td>@item.FullName</td>
+
+        <td>@item.UserName</td>
+
+        <td>@item.Role.Name</td>
+
+        <td>@item.Balance.ToString("N0") VNĐ</td>
+
+        <td>
+
+            @if(item.IsActive)
+            {
+                <span class="badge bg-success">Hoạt động</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Đã khóa</span>
+            }
+
+        </td>
+
+        <td>
+
+            <a asp-action="EditUser"
+               asp-route-id="@item.Id"
+               class="btn btn-warning btn-sm">
+
+                Sửa
+
+            </a>
+
+            <a asp-action="AddBalance"
+               asp-route-id="@item.Id"
+               class="btn btn-success btn-sm">
+
+                Buff tiền
+
+            </a>
+
+            <a asp-action="ToggleActive"
+               asp-route-id="@item.Id"
+               class="btn btn-secondary btn-sm">
+
+                Khóa/Mở
+
+            </a>
+
+            <a asp-action="DeleteUser"
+               asp-route-id="@item.Id"
+               class="btn btn-danger btn-sm">
+
+                Xóa
+
+            </a>
+
+        </td>
+
+    </tr>
+}
+
+    </tbody>
+
+</table>

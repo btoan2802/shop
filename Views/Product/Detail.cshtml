@@ -1,0 +1,20 @@
+﻿@model Web.Models.Product
+
+<h1>@Model.Name</h1>
+
+<h3>@Model.Price.ToString("N0") VNĐ</h3>
+
+<img src="@Model.ImageUrl" width="300" />
+
+<p>Đánh giá: @Model.Rating ⭐</p>
+
+<p>Số lượt đánh giá: @Model.ReviewCount</p>
+
+@if (Model.IsInStock)
+{
+    <p style="color:green">✔ Còn hàng</p>
+}
+else
+{
+    <p style="color:red">✖ Hết hàng</p>
+}

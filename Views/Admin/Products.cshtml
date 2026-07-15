@@ -1,0 +1,100 @@
+﻿@model List<Web.Models.Product>
+
+@{
+    ViewData["Title"] = "Quản lý Product";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-4">
+
+        <h2>Quản lý Product</h2>
+
+        <a asp-action="CreateProduct"
+           class="btn btn-success">
+
+            + Thêm sản phẩm
+
+        </a>
+
+    </div>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Ảnh</th>
+
+                <th>Tên</th>
+
+                <th>Giá</th>
+
+                <th>Danh mục</th>
+
+                <th>Thao tác</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+@foreach(var item in Model)
+{
+            <tr>
+
+                <td>@item.Id</td>
+
+                <td width="120">
+
+                    <img src="@item.ImageUrl"
+                         width="100"/>
+
+                </td>
+
+                <td>@item.Name</td>
+
+                <td>
+
+                    @item.Price.ToString("N0") VNĐ
+
+                </td>
+
+                <td>
+
+                    @item.Category.Name
+
+                </td>
+
+                <td width="200">
+
+                    <a asp-action="EditProduct"
+                       asp-route-id="@item.Id"
+                       class="btn btn-warning btn-sm">
+
+                        Sửa
+
+                    </a>
+
+                    <a asp-action="DeleteProduct"
+                       asp-route-id="@item.Id"
+                       class="btn btn-danger btn-sm">
+
+                        Xóa
+
+                    </a>
+
+                </td>
+
+            </tr>
+}
+
+        </tbody>
+
+    </table>
+
+</div>

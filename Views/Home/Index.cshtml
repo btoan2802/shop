@@ -1,0 +1,220 @@
+﻿@model Web.Models.HomeViewModel
+@{
+    ViewData["Title"] = "Trang chủ web bán hàng";
+}
+<div class="container">
+
+    <section class="hero">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-6">
+
+            <span class="badge bg-warning text-dark mb-3">
+
+                NEW 2026
+
+            </span>
+
+            <h1>
+
+                DJI Mini 4 Pro
+
+            </h1>
+
+            <p>
+
+                Bay thông minh - Quay điện ảnh - Bảo hành chính hãng
+
+            </p>
+
+            <h5 class="text-warning">
+
+                ⭐⭐⭐⭐⭐ 4.9/5
+
+            </h5>
+
+            <h2 class="text-warning">
+
+                18.900.000 VNĐ
+
+            </h2>
+
+            <a class="btn btn-warning btn-lg mt-3">
+
+                Mua ngay
+
+            </a>
+
+        </div>
+
+        <div class="col-lg-6 text-center">
+
+            <img src="/images/dji-mini4pro.png"
+
+                 class="hero-image"/>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <section class="category-section my-5">
+
+    <h2 class="text-center mb-5">
+
+        Danh mục nổi bật
+
+    </h2>
+
+<div class="row g-4">
+
+@foreach (var item in Model.Categories)
+{
+    <div class="col-md-3">
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           asp-route-categoryId="@item.Id"
+           class="text-decoration-none">
+
+            <div class="category-card">
+
+                <div class="category-icon">
+
+                    📦
+
+                </div>
+
+                <h4>@item.Name</h4>
+
+            </div>
+
+        </a>
+
+    </div>
+}
+
+</div>
+
+</section>
+
+    <section class="mt-5">
+
+        <h2 class="text-center mb-5">
+
+            Sản phẩm nổi bật
+
+        </h2>
+
+        <div class="row">
+
+    @foreach(var item in Model.Products)
+{
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+
+        <div class="card product-card shadow-sm h-100 border-0">
+
+            <div class="position-relative">
+
+                @if (item.IsFeatured)
+                {
+                    <span class="badge bg-danger position-absolute top-0 start-0 m-2">
+                        HOT
+                    </span>
+                }
+
+                <img src="@item.ImageUrl"
+                     class="card-img-top product-image" />
+
+            </div>
+
+            <div class="card-body">
+
+                <h5 class="fw-bold">
+                    @item.Name
+                </h5>
+
+                <div class="text-warning mb-2">
+
+                    @for (int i = 0; i < item.Rating; i++)
+                    {
+                        <span>★</span>
+                    }
+
+                    <small class="text-secondary">
+                        (@item.ReviewCount)
+                    </small>
+
+                </div>
+
+                <div>
+
+                    <span class="text-decoration-line-through text-secondary">
+
+                        @item.OldPrice.ToString("N0") VNĐ
+
+                    </span>
+
+                </div>
+
+                <h4 class="text-danger fw-bold">
+
+                    @item.Price.ToString("N0") VNĐ
+
+                </h4>
+
+                @if (item.IsInStock)
+                {
+                    <p class="text-success mb-3">
+
+                        ✔ Còn hàng
+
+                    </p>
+                }
+                else
+                {
+                    <p class="text-danger mb-3">
+
+                        Hết hàng
+
+                    </p>
+                }
+
+            </div>
+
+           <div class="card-footer bg-white border-0">
+
+                <div class="d-grid gap-2">
+
+                    <button
+                        class="btn btn-outline-warning add-cart-btn"
+                        data-id="@item.Id">
+
+                        🛒 Thêm vào giỏ
+
+                    </button>
+
+                    <a asp-controller="Checkout"
+                       asp-action="BuyNow"
+                       asp-route-id="@item.Id"
+                       class="btn btn-danger">
+
+                        ⚡ Mua ngay
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+}
+
+</div>
+    </section>
+
+</div>

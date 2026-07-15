@@ -1,0 +1,126 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+
+.hero {
+    background: linear-gradient(135deg,#1f2937,#111827);
+    color: white;
+    padding: 120px 30px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+    .hero h1 {
+        font-size: 60px;
+        font-weight: bold;
+    }
+
+    .hero p {
+        font-size: 22px;
+        margin-top: 20px;
+        margin-bottom: 30px;
+    }
+.category-section {
+    margin-top: 80px;
+}
+
+.category-card {
+    background: white;
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    transition: .3s;
+    cursor: pointer;
+}
+
+    .category-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,.15);
+    }
+
+.category-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.category-card h4 {
+    font-weight: 700;
+}
+
+.category-card p {
+    color: #777;
+}
+.product-card {
+    transition: .3s;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,.15);
+    }
+
+.product-image {
+    height: 240px;
+    object-fit: cover;
+}
+.product-card {
+    transition: .3s;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,.15);
+    }
+
+.product-image {
+    height: 230px;
+    object-fit: contain;
+    padding: 20px;
+    transition: .3s;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.08);
+}
+
+.card-footer {
+    padding: 20px;
+}
+
+.btn-warning {
+    border-radius: 12px;
+}

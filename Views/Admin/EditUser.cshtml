@@ -1,0 +1,61 @@
+﻿@model Web.Models.User
+
+<h2>Sửa User</h2>
+
+<form method="post">
+
+    <input asp-for="Id" hidden />
+
+    <input asp-for="RoleId" hidden />
+
+    <input asp-for="Balance" hidden />
+
+    <input asp-for="CreatedDate" hidden />
+
+    <div class="mb-3">
+
+        <label>Họ tên</label>
+
+        <input asp-for="FullName" class="form-control"/>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Username</label>
+
+        <input asp-for="UserName" class="form-control"/>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Password</label>
+
+        <input asp-for="Password" class="form-control"/>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Phone</label>
+
+        <input asp-for="Phone" class="form-control"/>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Address</label>
+
+        <input asp-for="Address" class="form-control"/>
+
+    </div>
+
+    <button class="btn btn-primary">
+
+        Lưu
+
+    </button>
+
+</form>

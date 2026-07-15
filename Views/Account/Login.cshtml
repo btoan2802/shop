@@ -1,0 +1,125 @@
+﻿@model Web.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Đăng nhập";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Đăng nhập</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-md">
+
+        <h2 class="text-4xl font-bold text-center text-gray-800">
+            Welcome Back
+        </h2>
+
+        <p class="text-center text-gray-500 mt-2 mb-6">
+            Login to your account
+        </p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+
+                @ViewBag.Error
+
+            </div>
+        }
+
+        <form asp-action="Login" method="post" class="space-y-5">
+
+            <div>
+
+                <label class="block mb-2 text-gray-700 font-semibold">
+
+                    Username
+
+                </label>
+
+                <input asp-for="UserName"
+                       class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
+                       placeholder="Enter your username" />
+
+            </div>
+
+            <div>
+
+                <label class="block mb-2 text-gray-700 font-semibold">
+
+                    Password
+
+                </label>
+
+                <input asp-for="Password"
+                       type="password"
+                       class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
+                       placeholder="Enter your password" />
+
+            </div>
+
+            <button type="submit"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold transition">
+
+                Login
+
+            </button>
+
+        </form>
+
+        <div class="flex items-center my-6">
+
+            <hr class="flex-1">
+
+            <span class="mx-3 text-gray-400">
+
+                OR
+
+            </span>
+
+            <hr class="flex-1">
+
+        </div>
+
+        <button class="w-full border rounded-lg py-3 hover:bg-gray-100 flex items-center justify-center gap-2">
+
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg"
+                 class="w-5 h-5">
+
+            Login with Google
+
+        </button>
+
+        <p class="text-center text-gray-500 mt-6">
+
+            Don't have an account?
+
+            <a href="#"
+               class="text-green-600 font-semibold hover:underline">
+
+                Register
+
+            </a>
+
+        </p>
+
+    </div>
+
+</body>
+
+</html>

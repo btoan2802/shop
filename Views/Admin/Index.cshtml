@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+        Dashboard
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="card bg-primary text-white mb-3">
+
+                <div class="card-body">
+
+                    <h5>Tổng User</h5>
+
+                    <h2>@ViewBag.TotalUsers</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card bg-success text-white mb-3">
+
+                <div class="card-body">
+
+                    <h5>Tổng Sản phẩm</h5>
+
+                    <h2>@ViewBag.TotalProducts</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card bg-warning text-dark mb-3">
+
+                <div class="card-body">
+
+                    <h5>Tổng Đơn hàng</h5>
+
+                    <h2>@ViewBag.TotalOrders</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="row mt-4">
+
+    <div class="col-md-3">
+        <a asp-action="Users" class="btn btn-primary w-100 py-4">
+            👤 Quản lý User
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a asp-controller="Admin"
+           asp-action="Products"
+           class="btn btn-success w-100 py-4">
+
+            📦 Quản lý Product
+
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a asp-controller="Category"
+           asp-action="Index"
+           class="btn btn-warning w-100 py-4">
+            📂 Quản lý Category
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a asp-action="Orders"
+           class="btn btn-danger w-100 py-4">
+            🛒 Quản lý Order
+        </a>
+    </div>
+
+@* </div> *@

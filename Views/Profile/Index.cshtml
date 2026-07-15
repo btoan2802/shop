@@ -1,0 +1,89 @@
+﻿@model Web.Models.User
+
+<div class="container mt-5">
+
+    <h2>Hồ sơ cá nhân</h2>
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Username</th>
+            <td>@Model.UserName</td>
+        </tr>
+
+        <tr>
+            <th>Họ tên</th>
+            <td>@Model.FullName</td>
+        </tr>
+
+        <tr>
+            <th>Email</th>
+            <td>@Model.Email</td>
+        </tr>
+
+        <tr>
+            <th>Số điện thoại</th>
+            <td>@Model.Phone</td>
+        </tr>
+
+        <tr>
+            <th>Địa chỉ</th>
+            <td>@Model.Address</td>
+        </tr>
+
+        <tr>
+            <th>Số dư</th>
+            <td class="text-success fw-bold">
+
+                @Model.Balance.ToString("N0") VNĐ
+
+            </td>
+        </tr>
+
+    </table>
+
+</div>
+
+<div class="container mt-5">
+
+    <h2>Hồ sơ cá nhân</h2>
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Username</th>
+            <td>@Model.UserName</td>
+        </tr>
+
+        <tr>
+            <th>Họ tên</th>
+            <td>@Model.FullName</td>
+        </tr>
+
+        <tr>
+            <th>Email</th>
+            <td>@Model.Email</td>
+        </tr>
+
+        <tr>
+            <th>Số điện thoại</th>
+            <td>@Model.Phone</td>
+        </tr>
+
+        <tr>
+            <th>Địa chỉ</th>
+            <td>@Model.Address</td>
+        </tr>
+
+        <tr>
+            <th>Số dư</th>
+            <td class="text-success fw-bold">
+
+                @Model.Balance.ToString("N0") VNĐ
+
+            </td>
+        </tr>
+
+    </table>
+
+</div>
