@@ -44,7 +44,7 @@
             </div>
 
             <div class="col-lg-6 text-center hero-img-container">
-                <img src="/images/dji-mini4pro.png" onerror="this.src='https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=600&auto=format&fit=crop&q=80'" alt="DJI Mini 4 Pro" class="hero-img img-fluid" />
+                <img src="/images/dji-mini4pro.png" onerror="this.src='/images/products/flycam1.png'" alt="DJI Mini 4 Pro" class="hero-img img-fluid" />
             </div>
         </div>
     </section>
@@ -170,7 +170,8 @@
 
                             <div class="product-img-wrapper">
                                 <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id">
-                                    <img src="@item.ImageUrl" onerror="this.src='https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=500&auto=format&fit=crop&q=80'" alt="@item.Name" />
+                                    @* <img src="@item.ImageUrl" alt="@item.Name" /> *@
+                                    <img src="/images/products/flycam1.png" alt="@item.Name" />
                                 </a>
                             </div>
 

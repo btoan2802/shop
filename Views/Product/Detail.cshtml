@@ -26,19 +26,20 @@
                             <i class="bi bi-fire me-1"></i> SẢN PHẨM NỔI BẬT
                         </span>
                     }
-                    <img id="mainProductImg" src="@Model.ImageUrl" onerror="this.src='https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=800&auto=format&fit=crop&q=80'" alt="@Model.Name" class="img-fluid" />
+                    @* <img id="mainProductImg" src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid" /> *@
+                    <img id="mainProductImg" src="/images/products/flycam1.png" alt="@Model.Name" class="img-fluid" />
                 </div>
                 
                 <!-- Gallery Thumbnails -->
                 <div class="d-flex gap-3 justify-content-center mt-3">
-                    <button class="btn btn-outline-light border active p-1 rounded-3 overflow-hidden" style="width: 70px; height: 70px;" onclick="document.getElementById('mainProductImg').src='@Model.ImageUrl'">
-                        <img src="@Model.ImageUrl" onerror="this.src='https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=200&auto=format&fit=crop&q=80'" class="w-100 h-100 object-fit-contain" />
+                    <button class="btn btn-outline-light border active p-1 rounded-3 overflow-hidden" style="width: 70px; height: 70px;" onclick="document.getElementById('mainProductImg').src='/images/products/flycam1.png'">
+                        <img src="/images/products/flycam1.png" class="w-100 h-100 object-fit-contain" />
                     </button>
-                    <button class="btn btn-outline-light border p-1 rounded-3 overflow-hidden" style="width: 70px; height: 70px;" onclick="document.getElementById('mainProductImg').src='https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=800&auto=format&fit=crop&q=80'">
-                        <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=200&auto=format&fit=crop&q=80" class="w-100 h-100 object-fit-contain" />
+                    <button class="btn btn-outline-light border p-1 rounded-3 overflow-hidden" style="width: 70px; height: 70px;" onclick="document.getElementById('mainProductImg').src='/images/products/flycam2.png'">
+                        <img src="/images/products/flycam2.png" class="w-100 h-100 object-fit-contain" />
                     </button>
-                    <button class="btn btn-outline-light border p-1 rounded-3 overflow-hidden" style="width: 70px; height: 70px;" onclick="document.getElementById('mainProductImg').src='https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800&auto=format&fit=crop&q=80'">
-                        <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=200&auto=format&fit=crop&q=80" class="w-100 h-100 object-fit-contain" />
+                    <button class="btn btn-outline-light border p-1 rounded-3 overflow-hidden" style="width: 70px; height: 70px;" onclick="document.getElementById('mainProductImg').src='/images/products/flycam3.png'">
+                        <img src="/images/products/flycam3.png" class="w-100 h-100 object-fit-contain" />
                     </button>
                 </div>
             </div>

@@ -117,7 +117,8 @@
                         {
                             <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
                                 <div class="d-flex align-items-center gap-2">
-                                    <img src="@item.ImageUrl" onerror="this.src='https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=100&auto=format&fit=crop&q=80'" class="rounded border p-1" style="width: 48px; height: 48px; object-fit: contain;" />
+                                    @* <img src="@item.ImageUrl" class="rounded border p-1" style="width: 48px; height: 48px; object-fit: contain;" /> *@
+                                    <img src="/images/products/flycam1.png" class="rounded border p-1" style="width: 48px; height: 48px; object-fit: contain;" alt="@item.ProductName" />
                                     <div>
                                         <div class="fw-bold text-dark small text-truncate" style="max-width: 180px;">@item.ProductName</div>
                                         <small class="text-muted">x @item.Quantity</small>

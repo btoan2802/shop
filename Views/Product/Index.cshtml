@@ -46,7 +46,8 @@
 
                         <div class="product-img-wrapper">
                             <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id">
-                                <img src="@item.ImageUrl" onerror="this.src='https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=500&auto=format&fit=crop&q=80'" alt="@item.Name" />
+                                @* <img src="@item.ImageUrl" alt="@item.Name" /> *@
+                                <img src="/images/products/flycam1.png" alt="@item.Name" />
                             </a>
                         </div>
 
