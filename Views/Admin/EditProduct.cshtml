@@ -1,75 +1,58 @@
-﻿@model Web.Models.Product
+@model Web.Models.Product
 
 @{
-    ViewData["Title"] = "Sửa sản phẩm";
+    ViewData["Title"] = "Chỉnh sửa sản phẩm - Admin";
 }
 
-<h2 class="mb-4">Sửa sản phẩm</h2>
-
-<form method="post">
-
-    <div class="mb-3">
-
-        <label>Tên sản phẩm</label>
-
-        <input asp-for="Name"
-               class="form-control"/>
-
+<div class="container py-4 max-w-700px" style="max-width: 700px;">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h3 class="fw-bold mb-0"><i class="bi bi-pencil-square text-warning me-2"></i> Sửa Sản Phẩm #@Model.Id</h3>
+        <a asp-action="Products" class="btn btn-outline-secondary rounded-pill px-3">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại
+        </a>
     </div>
 
-    <div class="mb-3">
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+        <form method="post">
+            <input asp-for="Id" hidden />
 
-        <label>Giá</label>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Tên sản phẩm Flycam</label>
+                <input asp-for="Name" class="form-control" required />
+            </div>
 
-        <input asp-for="Price"
-               class="form-control"/>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Giá bán (VNĐ)</label>
+                    <input asp-for="Price" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Giá gốc (VNĐ)</label>
+                    <input asp-for="OldPrice" class="form-control" />
+                </div>
+            </div>
 
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Đường dẫn hình ảnh (Image URL)</label>
+                <input asp-for="ImageUrl" class="form-control" required />
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Danh mục sản phẩm</label>
+                <select asp-for="CategoryId" class="form-select">
+                    @if (ViewBag.Categories != null)
+                    {
+                        @foreach (var item in ViewBag.Categories)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-warning btn-lg w-100 rounded-3 fw-bold shadow">
+                <i class="bi bi-save me-1"></i> Lưu Thay Đổi
+            </button>
+        </form>
     </div>
-
-    <div class="mb-3">
-
-        <label>Giá cũ</label>
-
-        <input asp-for="OldPrice"
-               class="form-control"/>
-
-    </div>
-
-    <div class="mb-3">
-
-        <label>Ảnh</label>
-
-        <input asp-for="ImageUrl"
-               class="form-control"/>
-
-    </div>
-
-    <div class="mb-3">
-
-        <label>Danh mục</label>
-
-        <select asp-for="CategoryId"
-                class="form-select">
-
-            @foreach(var item in ViewBag.Categories)
-            {
-                <option value="@item.Id">
-
-                    @item.Name
-
-                </option>
-            }
-
-        </select>
-
-    </div>
-
-    <input asp-for="Id" hidden />
-
-    <button class="btn btn-warning">
-
-        Lưu thay đổi
-
-    </button>
-
-</form>
+</div>

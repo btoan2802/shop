@@ -1,220 +1,235 @@
-﻿@model Web.Models.HomeViewModel
+@model Web.Models.HomeViewModel
 @{
-    ViewData["Title"] = "Trang chủ web bán hàng";
+    ViewData["Title"] = "Trang chủ - FlycamStore";
 }
+
 <div class="container">
-
-    <section class="hero">
-
-    <div class="row align-items-center">
-
-        <div class="col-lg-6">
-
-            <span class="badge bg-warning text-dark mb-3">
-
-                NEW 2026
-
-            </span>
-
-            <h1>
-
-                DJI Mini 4 Pro
-
-            </h1>
-
-            <p>
-
-                Bay thông minh - Quay điện ảnh - Bảo hành chính hãng
-
-            </p>
-
-            <h5 class="text-warning">
-
-                ⭐⭐⭐⭐⭐ 4.9/5
-
-            </h5>
-
-            <h2 class="text-warning">
-
-                18.900.000 VNĐ
-
-            </h2>
-
-            <a class="btn btn-warning btn-lg mt-3">
-
-                Mua ngay
-
-            </a>
-
-        </div>
-
-        <div class="col-lg-6 text-center">
-
-            <img src="/images/dji-mini4pro.png"
-
-                 class="hero-image"/>
-
-        </div>
-
-    </div>
-
-</section>
-
-    <section class="category-section my-5">
-
-    <h2 class="text-center mb-5">
-
-        Danh mục nổi bật
-
-    </h2>
-
-<div class="row g-4">
-
-@foreach (var item in Model.Categories)
-{
-    <div class="col-md-3">
-
-        <a asp-controller="Home"
-           asp-action="Index"
-           asp-route-categoryId="@item.Id"
-           class="text-decoration-none">
-
-            <div class="category-card">
-
-                <div class="category-icon">
-
-                    📦
-
+    <!-- Hero Banner Section -->
+    <section class="hero-banner my-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <span class="hero-badge">
+                    <i class="bi bi-fire me-1"></i> FLagship Flycam 2026
+                </span>
+                <h1 class="hero-title">
+                    DJI Mini 4 Pro
+                </h1>
+                <p class="hero-subtitle">
+                    Bay thông minh - Quay điện ảnh 4K HDR - Cảm biến va chạm đa hướng an toàn tuyệt đối.
+                </p>
+                
+                <div class="hero-specs">
+                    <span class="hero-spec-item"><i class="bi bi-camera-video me-1"></i> 4K/60fps HDR</span>
+                    <span class="hero-spec-item"><i class="bi bi-clock-history me-1"></i> 34 Phút Bay</span>
+                    <span class="hero-spec-item"><i class="bi bi-feather me-1"></i> Siêu Nhẹ 249g</span>
                 </div>
 
-                <h4>@item.Name</h4>
-
-            </div>
-
-        </a>
-
-    </div>
-}
-
-</div>
-
-</section>
-
-    <section class="mt-5">
-
-        <h2 class="text-center mb-5">
-
-            Sản phẩm nổi bật
-
-        </h2>
-
-        <div class="row">
-
-    @foreach(var item in Model.Products)
-{
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-
-        <div class="card product-card shadow-sm h-100 border-0">
-
-            <div class="position-relative">
-
-                @if (item.IsFeatured)
-                {
-                    <span class="badge bg-danger position-absolute top-0 start-0 m-2">
-                        HOT
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="hero-price">
+                        18.900.000 VNĐ
+                    </div>
+                    <span class="badge bg-warning text-dark font-bold px-3 py-2 rounded-pill">
+                        ★ 4.9/5 (128 Đánh giá)
                     </span>
-                }
-
-                <img src="@item.ImageUrl"
-                     class="card-img-top product-image" />
-
-            </div>
-
-            <div class="card-body">
-
-                <h5 class="fw-bold">
-                    @item.Name
-                </h5>
-
-                <div class="text-warning mb-2">
-
-                    @for (int i = 0; i < item.Rating; i++)
-                    {
-                        <span>★</span>
-                    }
-
-                    <small class="text-secondary">
-                        (@item.ReviewCount)
-                    </small>
-
                 </div>
 
-                <div>
-
-                    <span class="text-decoration-line-through text-secondary">
-
-                        @item.OldPrice.ToString("N0") VNĐ
-
-                    </span>
-
-                </div>
-
-                <h4 class="text-danger fw-bold">
-
-                    @item.Price.ToString("N0") VNĐ
-
-                </h4>
-
-                @if (item.IsInStock)
-                {
-                    <p class="text-success mb-3">
-
-                        ✔ Còn hàng
-
-                    </p>
-                }
-                else
-                {
-                    <p class="text-danger mb-3">
-
-                        Hết hàng
-
-                    </p>
-                }
-
-            </div>
-
-           <div class="card-footer bg-white border-0">
-
-                <div class="d-grid gap-2">
-
-                    <button
-                        class="btn btn-outline-warning add-cart-btn"
-                        data-id="@item.Id">
-
-                        🛒 Thêm vào giỏ
-
-                    </button>
-
-                    <a asp-controller="Checkout"
-                       asp-action="BuyNow"
-                       asp-route-id="@item.Id"
-                       class="btn btn-danger">
-
-                        ⚡ Mua ngay
-
+                <div class="d-flex gap-3 flex-wrap">
+                    <a asp-controller="Checkout" asp-action="BuyNow" asp-route-id="1" class="btn btn-primary btn-lg rounded-pill px-4 fw-bold shadow">
+                        <i class="bi bi-bag-check-fill me-2"></i> Mua Ngay
                     </a>
-
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-bold">
+                        <i class="bi bi-compass me-2"></i> Khám Phá Thêm
+                    </a>
                 </div>
-
             </div>
 
+            <div class="col-lg-6 text-center hero-img-container">
+                <img src="/images/dji-mini4pro.png" onerror="this.src='https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=600&auto=format&fit=crop&q=80'" alt="DJI Mini 4 Pro" class="hero-img img-fluid" />
+            </div>
         </div>
-
-    </div>
-}
-
-</div>
     </section>
 
-</div>
+    <!-- Guarantee & Trust Feature Cards -->
+    <section class="trust-features-grid">
+        <div class="trust-feature-card">
+            <div class="trust-icon-box">
+                <i class="bi bi-shield-check"></i>
+            </div>
+            <div>
+                <div class="trust-title">100% Chính Hãng</div>
+                <p class="trust-desc">Ủy quyền chính thức DJI & Autel</p>
+            </div>
+        </div>
+
+        <div class="trust-feature-card">
+            <div class="trust-icon-box">
+                <i class="bi bi-truck"></i>
+            </div>
+            <div>
+                <div class="trust-title">Giao Hàng Hỏa Tốc</div>
+                <p class="trust-desc">Nhận hàng trong 2H tại nội thành</p>
+            </div>
+        </div>
+
+        <div class="trust-feature-card">
+            <div class="trust-icon-box">
+                <i class="bi bi-arrow-repeat"></i>
+            </div>
+            <div>
+                <div class="trust-title">1 Đổi 1 Trong 30 Ngày</div>
+                <p class="trust-desc">Nếu phát sinh lỗi nhà sản xuất</p>
+            </div>
+        </div>
+
+        <div class="trust-feature-card">
+            <div class="trust-icon-box">
+                <i class="bi bi-headset"></i>
+            </div>
+            <div>
+                <div class="trust-title">Hỗ Trợ Kỹ Thuật 24/7</div>
+                <p class="trust-desc">Chuyên gia tư vấn kinh nghiệm</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories-section" class="my-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <span class="text-primary font-semibold text-uppercase tracking-wider small">Hệ Sinh Thái</span>
+                <h2 class="fw-bold mb-0">Danh Mục Sản Phẩm</h2>
+            </div>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-link text-decoration-none fw-bold p-0">
+                Xem tất cả <i class="bi bi-arrow-right me-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @if (Model.Categories != null && Model.Categories.Any())
+            {
+                @foreach (var item in Model.Categories)
+                {
+                    <div class="col-6 col-md-3">
+                        <a asp-controller="Home" asp-action="Index" asp-route-categoryId="@item.Id" class="category-card-modern">
+                            <div class="category-icon-wrapper">
+                                @if (item.Name.Contains("Mini"))
+                                {
+                                    <i class="bi bi-send"></i>
+                                }
+                                else if (item.Name.Contains("Chuyên") || item.Name.Contains("Pro"))
+                                {
+                                    <i class="bi bi-camera-reel"></i>
+                                }
+                                else if (item.Name.Contains("Phụ"))
+                                {
+                                    <i class="bi bi-battery-charging"></i>
+                                }
+                                else
+                                {
+                                    <i class="bi bi-box-seam"></i>
+                                }
+                            </div>
+                            <h5>@item.Name</h5>
+                            <span class="text-muted small">Xem các sản phẩm <i class="bi bi-chevron-right ms-1"></i></span>
+                        </a>
+                    </div>
+                }
+            }
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="my-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <span class="badge bg-danger text-uppercase px-3 py-2 mb-2 rounded-pill font-bold">
+                    🔥 HOT PRODUCTS
+                </span>
+                <h2 class="fw-bold mb-0">Sản Phẩm Nổi Bật</h2>
+            </div>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary rounded-pill px-4 fw-bold">
+                Tất cả sản phẩm <i class="bi bi-grid ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @if (Model.Products != null && Model.Products.Any())
+            {
+                @foreach (var item in Model.Products)
+                {
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="product-card-modern">
+                            <div class="product-badge-group">
+                                @if (item.IsFeatured)
+                                {
+                                    <span class="badge-hot">
+                                        <i class="bi bi-lightning-fill me-1"></i> HOT
+                                    </span>
+                                }
+                            </div>
+
+                            <div class="product-img-wrapper">
+                                <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id">
+                                    <img src="@item.ImageUrl" onerror="this.src='https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=500&auto=format&fit=crop&q=80'" alt="@item.Name" />
+                                </a>
+                            </div>
+
+                            <div class="product-card-body">
+                                <h5 class="product-title">
+                                    <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id">@item.Name</a>
+                                </h5>
+
+                                <div class="rating-stars">
+                                    @for (int i = 0; i < (item.Rating > 0 ? item.Rating : 5); i++)
+                                    {
+                                        <i class="bi bi-star-fill"></i>
+                                    }
+                                    <span class="rating-count">(@item.ReviewCount)</span>
+                                </div>
+
+                                <div class="price-box">
+                                    @if (item.OldPrice > item.Price)
+                                    {
+                                        <span class="old-price">@item.OldPrice.ToString("N0") đ</span>
+                                    }
+                                    <div class="current-price">@item.Price.ToString("N0") VNĐ</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    @if (item.IsInStock)
+                                    {
+                                        <span class="stock-status in-stock">
+                                            <i class="bi bi-check-circle-fill"></i> Còn hàng
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="stock-status out-stock">
+                                            <i class="bi bi-x-circle-fill"></i> Hết hàng
+                                        </span>
+                                    }
+                                </div>
+
+                                <div class="product-card-actions">
+                                    <button class="btn-add-cart add-cart-btn" data-id="@item.Id">
+                                        <i class="bi bi-cart-plus"></i> Thêm
+                                    </button>
+                                    <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id" class="btn-buy-now">
+                                        Chi tiết
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <i class="bi bi-inbox fs-1 text-muted"></i>
+                    <p class="text-muted mt-2">Chưa có sản phẩm nào trong danh mục này.</p>
+                </div>
+            }
+        </div>
+    </section>
+</div>

@@ -1,21 +1,30 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using Microsoft.EntityFrameworkCore;
 using Web.Models;
 
 namespace Web.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly AppDbContext _context;
-
-        public HomeController(AppDbContext context)
+        private AppDbContext CreateContext()
         {
-            _context = context;
+            var connectionString = Environment.GetEnvironmentVariable("DefaultConnection");
+            if (string.IsNullOrEmpty(connectionString))
+            {
+                connectionString = "Server=(localdb)\\mssqllocaldb;Database=FlycamStoreDB;Trusted_Connection=True;MultipleActiveResultSets=true";
+            }
+
+            var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
+            optionsBuilder.UseSqlServer(connectionString);
+
+            return new AppDbContext(optionsBuilder.Options);
         }
 
         public IActionResult Index(int? categoryId, string? keyword)
         {
-            var products = _context.Products.AsQueryable();
+            using var context = CreateContext();
+            var products = context.Products.AsQueryable();
 
             // Lọc theo danh mục
             if (categoryId != null)
@@ -32,7 +41,7 @@ namespace Web.Controllers
             var vm = new HomeViewModel
             {
                 Products = products.ToList(),
-                Categories = _context.Categories.ToList()
+                Categories = context.Categories.ToList()
             };
 
             return View(vm);

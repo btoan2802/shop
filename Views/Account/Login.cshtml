@@ -1,125 +1,100 @@
-﻿@model Web.Models.LoginViewModel
+@model Web.Models.LoginViewModel
 
 @{
-    ViewData["Title"] = "Đăng nhập";
+    ViewData["Title"] = "Đăng nhập - FlycamStore";
     Layout = null;
 }
 
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="vi">
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - FlycamStore</title>
+    
+    <!-- Google Fonts & Bootstrap Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Đăng nhập</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
+    <style>
+        body {
+            background: radial-gradient(circle at 50% 30%, #1e293b 0%, #0f172a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+    </style>
 </head>
+<body>
 
-<body class="bg-gray-100 flex items-center justify-center min-h-screen">
-
-    <div class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-md">
-
-        <h2 class="text-4xl font-bold text-center text-gray-800">
-            Welcome Back
-        </h2>
-
-        <p class="text-center text-gray-500 mt-2 mb-6">
-            Login to your account
-        </p>
+    <div class="auth-card">
+        <!-- Brand Logo Header -->
+        <div class="text-center mb-4">
+            <a asp-controller="Home" asp-action="Index" class="navbar-brand justify-content-center mb-2 fs-3">
+                <span class="brand-logo-icon">
+                    <i class="bi bi-send-fill"></i>
+                </span>
+                <span>Flycam<span style="color: #38bdf8;">Store</span></span>
+            </a>
+            <h4 class="fw-bold text-dark mb-1">Chào Mừng Quay Lại!</h4>
+            <p class="text-muted small">Đăng nhập tài khoản để khám phá ưu đãi Flycam</p>
+        </div>
 
         @if (ViewBag.Error != null)
         {
-            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-
-                @ViewBag.Error
-
+            <div class="alert alert-danger d-flex align-items-center rounded-3 mb-4" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+                <div>@ViewBag.Error</div>
             </div>
         }
 
-        <form asp-action="Login" method="post" class="space-y-5">
-
-            <div>
-
-                <label class="block mb-2 text-gray-700 font-semibold">
-
-                    Username
-
-                </label>
-
-                <input asp-for="UserName"
-                       class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
-                       placeholder="Enter your username" />
-
+        <form asp-action="Login" method="post">
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-secondary small mb-1">Tên đăng nhập (Username)</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
+                    <input asp-for="UserName" class="form-control border-start-0" placeholder="Nhập tên đăng nhập của bạn" required />
+                </div>
             </div>
 
-            <div>
-
-                <label class="block mb-2 text-gray-700 font-semibold">
-
-                    Password
-
-                </label>
-
-                <input asp-for="Password"
-                       type="password"
-                       class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
-                       placeholder="Enter your password" />
-
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label class="form-label fw-semibold text-secondary small mb-0">Mật khẩu</label>
+                    <a href="#" class="text-primary small text-decoration-none font-semibold">Quên mật khẩu?</a>
+                </div>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
+                    <input asp-for="Password" type="password" class="form-control border-start-0" placeholder="Nhập mật khẩu" required />
+                </div>
             </div>
 
-            <button type="submit"
-                    class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold transition">
-
-                Login
-
+            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-3 fw-bold py-3 shadow mb-3">
+                <i class="bi bi-box-arrow-in-right me-2"></i> Đăng Nhập
             </button>
-
         </form>
 
-        <div class="flex items-center my-6">
-
-            <hr class="flex-1">
-
-            <span class="mx-3 text-gray-400">
-
-                OR
-
-            </span>
-
-            <hr class="flex-1">
-
+        <div class="d-flex align-items-center my-4">
+            <hr class="flex-grow-1 my-0 text-muted">
+            <span class="px-3 text-muted small fw-semibold">HOẶC</span>
+            <hr class="flex-grow-1 my-0 text-muted">
         </div>
 
-        <button class="w-full border rounded-lg py-3 hover:bg-gray-100 flex items-center justify-center gap-2">
-
-            <img src="https://www.svgrepo.com/show/475656/google-color.svg"
-                 class="w-5 h-5">
-
-            Login with Google
-
+        <button class="btn btn-outline-secondary w-100 rounded-3 py-2 d-flex align-items-center justify-content-center gap-2 fw-semibold">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20" height="20" alt="Google">
+            Đăng nhập bằng Google
         </button>
 
-        <p class="text-center text-gray-500 mt-6">
-
-            Don't have an account?
-
-            <a href="#"
-               class="text-green-600 font-semibold hover:underline">
-
-                Register
-
-            </a>
-
+        <p class="text-center text-muted small mt-4 mb-0">
+            Chưa có tài khoản?
+            <a href="#" class="text-primary font-bold text-decoration-none">Đăng ký ngay</a>
         </p>
-
     </div>
 
 </body>
-
-</html>
+</html>

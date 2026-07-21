@@ -1,100 +1,80 @@
-﻿@model List<Web.Models.Product>
+@model List<Web.Models.Product>
 
 @{
-    ViewData["Title"] = "Quản lý Product";
+    ViewData["Title"] = "Quản lý Sản phẩm - Admin";
 }
 
-<div class="container mt-4">
+<div class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-boxes text-success me-2"></i> Quản Lý Sản Phẩm</h2>
+            <p class="text-muted mb-0">Quản lý danh sách flycam, chỉnh sửa thông tin & cập nhật giá</p>
+        </div>
 
-    <div class="d-flex justify-content-between mb-4">
-
-        <h2>Quản lý Product</h2>
-
-        <a asp-action="CreateProduct"
-           class="btn btn-success">
-
-            + Thêm sản phẩm
-
+        <a asp-action="CreateProduct" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm">
+            <i class="bi bi-plus-lg me-1"></i> Thêm Sản Phẩm Mới
         </a>
-
     </div>
 
-    <table class="table table-bordered table-hover">
-
-        <thead class="table-dark">
-
-            <tr>
-
-                <th>ID</th>
-
-                <th>Ảnh</th>
-
-                <th>Tên</th>
-
-                <th>Giá</th>
-
-                <th>Danh mục</th>
-
-                <th>Thao tác</th>
-
-            </tr>
-
-        </thead>
-
-        <tbody>
-
-@foreach(var item in Model)
-{
-            <tr>
-
-                <td>@item.Id</td>
-
-                <td width="120">
-
-                    <img src="@item.ImageUrl"
-                         width="100"/>
-
-                </td>
-
-                <td>@item.Name</td>
-
-                <td>
-
-                    @item.Price.ToString("N0") VNĐ
-
-                </td>
-
-                <td>
-
-                    @item.Category.Name
-
-                </td>
-
-                <td width="200">
-
-                    <a asp-action="EditProduct"
-                       asp-route-id="@item.Id"
-                       class="btn btn-warning btn-sm">
-
-                        Sửa
-
-                    </a>
-
-                    <a asp-action="DeleteProduct"
-                       asp-route-id="@item.Id"
-                       class="btn btn-danger btn-sm">
-
-                        Xóa
-
-                    </a>
-
-                </td>
-
-            </tr>
-}
-
-        </tbody>
-
-    </table>
-
-</div>
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col" class="ps-4">ID</th>
+                        <th scope="col">Hình Ảnh</th>
+                        <th scope="col">Tên Sản Phẩm</th>
+                        <th scope="col">Giá Bán</th>
+                        <th scope="col">Danh Mục</th>
+                        <th scope="col" class="text-center" width="180">Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 font-bold text-muted">#@item.Id</td>
+                                <td width="100">
+                                    <img src="@item.ImageUrl" onerror="this.src='https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=200&auto=format&fit=crop&q=80'" alt="@item.Name" class="rounded-3 border p-1" style="width: 70px; height: 70px; object-fit: contain;" />
+                                </td>
+                                <td>
+                                    <h6 class="fw-bold mb-1 text-dark">@item.Name</h6>
+                                    @if (item.IsFeatured)
+                                    {
+                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill">Sản phẩm HOT</span>
+                                    }
+                                </td>
+                                <td class="fw-bold text-danger">
+                                    @item.Price.ToString("N0") VNĐ
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary-subtle text-secondary border rounded-pill">
+                                        @(item.Category?.Name ?? "Chưa phân loại")
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group btn-group-sm">
+                                        <a asp-action="EditProduct" asp-route-id="@item.Id" class="btn btn-outline-warning fw-semibold">
+                                            <i class="bi bi-pencil me-1"></i> Sửa
+                                        </a>
+                                        <a asp-action="DeleteProduct" asp-route-id="@item.Id" class="btn btn-outline-danger fw-semibold" onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">
+                                            <i class="bi bi-trash me-1"></i> Xóa
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">Chưa có sản phẩm nào trong hệ thống.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

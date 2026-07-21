@@ -1,97 +1,116 @@
-﻿@{
-    ViewData["Title"] = "Dashboard";
+@{
+    ViewData["Title"] = "Bảng điều khiển Quản trị - FlycamStore";
 }
 
-<div class="container mt-5">
+<div class="container py-4">
+    <!-- Header Title -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-speedometer2 text-primary me-2"></i> Bảng Điều Khiển Quản Trị</h2>
+            <p class="text-muted mb-0">Tổng quan tình hình kinh doanh & quản lý hệ thống FlycamStore</p>
+        </div>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary rounded-pill">
+            <i class="bi bi-eye me-1"></i> Xem giao diện khách hàng
+        </a>
+    </div>
 
-    <h2 class="mb-4">
-        Dashboard
-    </h2>
-
-    <div class="row">
-
+    <!-- Stat Metrics Cards -->
+    <div class="row g-4 mb-5">
         <div class="col-md-4">
-
-            <div class="card bg-primary text-white mb-3">
-
-                <div class="card-body">
-
-                    <h5>Tổng User</h5>
-
-                    <h2>@ViewBag.TotalUsers</h2>
-
+            <div class="admin-stat-card blue">
+                <div>
+                    <p>TỔNG TÀI KHOẢN (USERS)</p>
+                    <h3>@ViewBag.TotalUsers</h3>
                 </div>
-
+                <div class="admin-stat-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
             </div>
-
         </div>
 
         <div class="col-md-4">
-
-            <div class="card bg-success text-white mb-3">
-
-                <div class="card-body">
-
-                    <h5>Tổng Sản phẩm</h5>
-
-                    <h2>@ViewBag.TotalProducts</h2>
-
+            <div class="admin-stat-card green">
+                <div>
+                    <p>SẢN PHẨM KHỔ</p>
+                    <h3>@ViewBag.TotalProducts</h3>
                 </div>
-
+                <div class="admin-stat-icon">
+                    <i class="bi bi-box-seam-fill"></i>
+                </div>
             </div>
-
         </div>
 
         <div class="col-md-4">
-
-            <div class="card bg-warning text-dark mb-3">
-
-                <div class="card-body">
-
-                    <h5>Tổng Đơn hàng</h5>
-
-                    <h2>@ViewBag.TotalOrders</h2>
-
+            <div class="admin-stat-card amber">
+                <div>
+                    <p>ĐƠN HÀNG HỆ THỐNG</p>
+                    <h3>@ViewBag.TotalOrders</h3>
                 </div>
-
+                <div class="admin-stat-icon">
+                    <i class="bi bi-bag-check-fill"></i>
+                </div>
             </div>
+        </div>
+    </div>
 
+    <!-- Quick Navigation Management Cards -->
+    <h5 class="fw-bold mb-3"><i class="bi bi-grid-3x3-gap-fill text-primary me-2"></i> Chức Năng Quản Lý</h5>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <a asp-action="Users" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-primary-subtle text-primary p-3 rounded-3 fs-3">
+                        <i class="bi bi-person-gear"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Quản lý User</h6>
+                        <small class="text-muted">Danh sách tài khoản & số dư</small>
+                    </div>
+                </div>
+            </a>
         </div>
 
+        <div class="col-md-3">
+            <a asp-controller="Admin" asp-action="Products" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-success-subtle text-success p-3 rounded-3 fs-3">
+                        <i class="bi bi-boxes"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Quản lý Sản Phẩm</h6>
+                        <small class="text-muted">Thêm, sửa, xóa Flycam</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="Category" asp-action="Index" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-warning-subtle text-warning p-3 rounded-3 fs-3">
+                        <i class="bi bi-folder-symlink"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Quản lý Danh Mục</h6>
+                        <small class="text-muted">Phân loại sản phẩm</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-action="Orders" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-danger-subtle text-danger p-3 rounded-3 fs-3">
+                        <i class="bi bi-cart-check"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Quản lý Đơn Hàng</h6>
+                        <small class="text-muted">Theo dõi trạng thái đơn</small>
+                    </div>
+                </div>
+            </a>
+        </div>
     </div>
-
-</div>
-<div class="row mt-4">
-
-    <div class="col-md-3">
-        <a asp-action="Users" class="btn btn-primary w-100 py-4">
-            👤 Quản lý User
-        </a>
-    </div>
-
-    <div class="col-md-3">
-        <a asp-controller="Admin"
-           asp-action="Products"
-           class="btn btn-success w-100 py-4">
-
-            📦 Quản lý Product
-
-        </a>
-    </div>
-
-    <div class="col-md-3">
-        <a asp-controller="Category"
-           asp-action="Index"
-           class="btn btn-warning w-100 py-4">
-            📂 Quản lý Category
-        </a>
-    </div>
-
-    <div class="col-md-3">
-        <a asp-action="Orders"
-           class="btn btn-danger w-100 py-4">
-            🛒 Quản lý Order
-        </a>
-    </div>
-
-@* </div> *@
+</div>

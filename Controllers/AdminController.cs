@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Web.Models;
 
@@ -28,21 +28,29 @@ namespace Web.Controllers
 
             return View();
         }
+
+        #region Users
+
         public IActionResult Users()
         {
             var users = _context.Users
-                        .Include(x => x.Role)
-                        .OrderBy(x => x.Id)
-                        .ToList();
+                .Include(x => x.Role)
+                .OrderBy(x => x.Id)
+                .ToList();
 
             return View(users);
         }
+
         public IActionResult AddBalance(int id)
         {
             var user = _context.Users.Find(id);
 
+            if (user == null)
+                return NotFound();
+
             return View(user);
         }
+
         [HttpPost]
         public IActionResult AddBalance(int id, decimal amount)
         {
@@ -55,8 +63,15 @@ namespace Web.Controllers
 
             _context.SaveChanges();
 
-            return RedirectToAction("Users");
+            int? currentUserId = HttpContext.Session.GetInt32("UserId");
+            if (currentUserId.HasValue && currentUserId.Value == id)
+            {
+                HttpContext.Session.SetString("Balance", user.Balance.ToString("N0"));
+            }
+
+            return RedirectToAction(nameof(Users));
         }
+
         public IActionResult ToggleActive(int id)
         {
             var user = _context.Users.Find(id);
@@ -68,8 +83,9 @@ namespace Web.Controllers
 
             _context.SaveChanges();
 
-            return RedirectToAction("Users");
+            return RedirectToAction(nameof(Users));
         }
+
         public IActionResult DeleteUser(int id)
         {
             var user = _context.Users.Find(id);
@@ -81,38 +97,53 @@ namespace Web.Controllers
 
             _context.SaveChanges();
 
-            return RedirectToAction("Users");
+            return RedirectToAction(nameof(Users));
         }
+
         public IActionResult EditUser(int id)
         {
             var user = _context.Users.Find(id);
 
+            if (user == null)
+                return NotFound();
+
             return View(user);
         }
+
         [HttpPost]
         public IActionResult EditUser(User model)
         {
+            if (!ModelState.IsValid)
+                return View(model);
+
             _context.Users.Update(model);
 
             _context.SaveChanges();
 
-            return RedirectToAction("Users");
+            return RedirectToAction(nameof(Users));
         }
+
+        #endregion
+
+        #region Products
+
         public IActionResult Products()
         {
             var products = _context.Products
-                                   .Include(x => x.Category)
-                                   .OrderBy(x => x.Id)
-                                   .ToList();
+                .Include(x => x.Category)
+                .OrderBy(x => x.Id)
+                .ToList();
 
             return View(products);
         }
+
         public IActionResult CreateProduct()
         {
             ViewBag.Categories = _context.Categories.ToList();
 
             return View();
         }
+
         [HttpPost]
         public IActionResult CreateProduct(Product model)
         {
@@ -126,25 +157,37 @@ namespace Web.Controllers
 
             _context.SaveChanges();
 
-            return RedirectToAction("Products");
+            return RedirectToAction(nameof(Products));
         }
+
         public IActionResult EditProduct(int id)
         {
             var product = _context.Products.Find(id);
+
+            if (product == null)
+                return NotFound();
 
             ViewBag.Categories = _context.Categories.ToList();
 
             return View(product);
         }
+
         [HttpPost]
         public IActionResult EditProduct(Product model)
         {
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Categories = _context.Categories.ToList();
+                return View(model);
+            }
+
             _context.Products.Update(model);
 
             _context.SaveChanges();
 
-            return RedirectToAction("Products");
+            return RedirectToAction(nameof(Products));
         }
+
         public IActionResult DeleteProduct(int id)
         {
             var product = _context.Products.Find(id);
@@ -156,7 +199,9 @@ namespace Web.Controllers
 
             _context.SaveChanges();
 
-            return RedirectToAction("Products");
+            return RedirectToAction(nameof(Products));
         }
+
+        #endregion
     }
 }

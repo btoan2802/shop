@@ -1,15 +1,23 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Web.Models;
 
 namespace Web.Controllers
 {
     public class ProfileController : Controller
     {
-        private readonly AppDbContext _context;
-
-        public ProfileController(AppDbContext context)
+        private AppDbContext CreateContext()
         {
-            _context = context;
+            var connectionString = Environment.GetEnvironmentVariable("DefaultConnection");
+            if (string.IsNullOrEmpty(connectionString))
+            {
+                connectionString = "Server=(localdb)\\mssqllocaldb;Database=FlycamStoreDB;Trusted_Connection=True;MultipleActiveResultSets=true";
+            }
+
+            var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
+            optionsBuilder.UseSqlServer(connectionString);
+
+            return new AppDbContext(optionsBuilder.Options);
         }
 
         public IActionResult Index()
@@ -19,7 +27,8 @@ namespace Web.Controllers
             if (id == null)
                 return RedirectToAction("Login", "Account");
 
-            var user = _context.Users.FirstOrDefault(x => x.Id == id);
+            using var context = CreateContext();
+            var user = context.Users.FirstOrDefault(x => x.Id == id);
 
             return View(user);
         }

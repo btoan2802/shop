@@ -1,111 +1,160 @@
-﻿@model List<Web.Models.CartItem>
+@model List<Web.Models.CartItem>
 
 @{
-    ViewData["Title"] = "Giỏ hàng";
+    ViewData["Title"] = "Giỏ hàng - FlycamStore";
 }
 
-<div class="container mt-5">
+<div class="container py-4">
+    <!-- Page Breadcrumbs & Title -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-1">
+                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none"><i class="bi bi-house me-1"></i> Trang chủ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Giỏ hàng</li>
+                </ol>
+            </nav>
+            <h2 class="fw-bold mb-0">🛒 Giỏ Hàng Của Bạn</h2>
+        </div>
+        @if (Model != null && Model.Any())
+        {
+            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-secondary rounded-pill px-3">
+                <i class="bi bi-arrow-left me-1"></i> Tiếp tục mua sắm
+            </a>
+        }
+    </div>
 
-    <h2 class="mb-4">
-
-        🛒 Giỏ hàng
-
-    </h2>
-
-    @if (!Model.Any())
+    @if (Model == null || !Model.Any())
     {
-        <div class="alert alert-warning">
-
-            Giỏ hàng trống.
-
+        <div class="text-center py-5 bg-white border rounded-4 shadow-sm my-4">
+            <div class="mb-3 text-secondary">
+                <i class="bi bi-cart-x display-1 text-muted"></i>
+            </div>
+            <h3 class="fw-bold">Giỏ hàng của bạn đang trống</h3>
+            <p class="text-muted mb-4">Hãy thêm các sản phẩm Flycam tuyệt vời vào giỏ hàng của bạn nhé!</p>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold shadow-sm">
+                <i class="bi bi-bag-plus-fill me-2"></i> Khám Phá Sản Phẩm Ngay
+            </a>
         </div>
     }
     else
     {
         decimal total = 0;
 
-        <table class="table table-bordered align-middle">
+        <div class="row g-4">
+            <!-- Left Column: Cart Items List -->
+            <div class="col-lg-8">
+                <div class="cart-table-card">
+                    <div class="table-responsive">
+                        <table class="table cart-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col" width="90">Ảnh</th>
+                                    <th scope="col">Tên sản phẩm</th>
+                                    <th scope="col" class="text-end">Đơn giá</th>
+                                    <th scope="col" class="text-center" width="140">Số lượng</th>
+                                    <th scope="col" class="text-end">Thành tiền</th>
+                                    <th scope="col" class="text-center" width="60">Xóa</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    decimal money = item.Price * item.Quantity;
+                                    total += money;
 
-            <thead class="table-dark">
+                                    <tr>
+                                        <td>
+                                            <img src="@item.ImageUrl" onerror="this.src='https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=200&auto=format&fit=crop&q=80'" alt="@item.ProductName" class="cart-product-img" />
+                                        </td>
+                                        <td>
+                                            <h6 class="fw-bold mb-1">@item.ProductName</h6>
+                                            <span class="badge bg-light text-secondary border">Mới 100% Chính hãng</span>
+                                        </td>
+                                        <td class="text-end fw-semibold text-nowrap">
+                                            @item.Price.ToString("N0") đ
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center justify-content-center gap-1">
+                                                <a asp-controller="Cart" asp-action="UpdateQuantity" asp-route-id="@item.ProductId" asp-route-change="-1" class="btn btn-sm btn-outline-secondary px-2">
+                                                    <i class="bi bi-dash-lg"></i>
+                                                </a>
+                                                <span class="px-3 fw-bold border rounded bg-light py-1">@item.Quantity</span>
+                                                <a asp-controller="Cart" asp-action="UpdateQuantity" asp-route-id="@item.ProductId" asp-route-change="1" class="btn btn-sm btn-outline-secondary px-2">
+                                                    <i class="bi bi-plus-lg"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                        <td class="text-end fw-bold text-danger fs-6 text-nowrap">
+                                            @money.ToString("N0") VNĐ
+                                        </td>
+                                        <td class="text-center">
+                                            <a asp-controller="Cart" asp-action="Remove" asp-route-id="@item.ProductId" class="btn btn-sm btn-outline-danger border-0" title="Xóa sản phẩm" onclick="return confirm('Bạn có muốn xóa sản phẩm này khỏi giỏ hàng?');">
+                                                <i class="bi bi-trash fs-5"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
 
-                <tr>
+                <div class="d-flex justify-content-between align-items-center p-3 bg-white border rounded-3 shadow-sm">
+                    <span class="text-muted small"><i class="bi bi-shield-check text-success me-1"></i> Sản phẩm được bảo đảm chính hãng 100%</span>
+                    <a asp-controller="Product" asp-action="Index" class="text-primary font-semibold text-decoration-none small">
+                        <i class="bi bi-plus-circle me-1"></i> Thêm sản phẩm khác
+                    </a>
+                </div>
+            </div>
 
-                    <th>Ảnh</th>
-                    <th>Tên</th>
-                    <th>Đơn giá</th>
-                    <th>Số lượng</th>
-                    <th>Thành tiền</th>
+            <!-- Right Column: Order Summary -->
+            <div class="col-lg-4">
+                <div class="order-summary-card">
+                    <h5 class="fw-bold mb-4 pb-2 border-bottom">Tóm Tắt Đơn Hàng</h5>
 
-                </tr>
+                    <div class="summary-row">
+                        <span>Tạm tính (@Model.Sum(x => x.Quantity) sản phẩm):</span>
+                        <span class="fw-bold text-dark text-nowrap">@total.ToString("N0") VNĐ</span>
+                    </div>
 
-            </thead>
+                    <div class="summary-row">
+                        <span>Phí vận chuyển:</span>
+                        <span class="text-success fw-bold">Miễn phí (Free)</span>
+                    </div>
 
-            <tbody>
+                    <!-- Voucher Input Form -->
+                    <form asp-controller="Checkout" asp-action="Index" method="get" class="my-3">
+                        <div class="input-group">
+                            <input type="text" name="voucherCode" class="form-control text-uppercase" placeholder="Mã voucher (FLYCAM2026)" />
+                            <button class="btn btn-outline-primary fw-bold" type="submit">Áp dụng</button>
+                        </div>
+                    </form>
 
-@foreach(var item in Model)
-{
-    decimal money = item.Price * item.Quantity;
+                    <!-- Clean Total Section -->
+                    <div class="border-top pt-3 mt-3 mb-4">
+                        <span class="text-secondary small fw-bold d-block mb-1">TỔNG TIỀN THANH TOÁN</span>
+                        <div class="h2 fw-extrabold text-danger mb-0">@total.ToString("N0") VNĐ</div>
+                        <small class="text-muted">(Đã bao gồm thuế VAT & Phí vận chuyển)</small>
+                    </div>
 
-    total += money;
+                    <div class="d-grid gap-2">
+                        <a asp-controller="Checkout" asp-action="Index" class="btn btn-danger btn-lg rounded-pill fw-bold py-3 shadow">
+                            <i class="bi bi-credit-card-fill me-2"></i> TIẾN HÀNH THANH TOÁN
+                        </a>
+                    </div>
 
-    <tr>
-
-        <td width="120">
-
-            <img src="@item.ImageUrl"
-                 width="100"/>
-
-        </td>
-
-        <td>
-
-            @item.ProductName
-
-        </td>
-
-        <td>
-
-            @item.Price.ToString("N0")
-
-        </td>
-
-        <td>
-
-            @item.Quantity
-
-        </td>
-
-        <td>
-
-            @money.ToString("N0")
-
-        </td>
-
-    </tr>
-}
-
-            </tbody>
-
-        </table>
-
-        <h3 class="text-end text-danger">
-
-            Tổng tiền:
-
-            @total.ToString("N0") VNĐ
-
-        </h3>
-
-        <div class="text-end">
-
-            <a class="btn btn-success btn-lg">
-
-                Thanh toán
-
-            </a>
-
+                    <div class="mt-4 pt-3 border-top text-center text-muted small">
+                        <p class="mb-2"><i class="bi bi-lock-fill text-success me-1"></i> Bảo mật thanh toán 100%</p>
+                        <div class="d-flex justify-content-center gap-3 fs-5 text-secondary">
+                            <i class="bi bi-qr-code"></i>
+                            <i class="bi bi-credit-card"></i>
+                            <i class="bi bi-bank"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-
     }
-
 </div>
+

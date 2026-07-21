@@ -1,20 +1,282 @@
-﻿@model Web.Models.Product
+@model Web.Models.Product
 
-<h1>@Model.Name</h1>
-
-<h3>@Model.Price.ToString("N0") VNĐ</h3>
-
-<img src="@Model.ImageUrl" width="300" />
-
-<p>Đánh giá: @Model.Rating ⭐</p>
-
-<p>Số lượt đánh giá: @Model.ReviewCount</p>
-
-@if (Model.IsInStock)
-{
-    <p style="color:green">✔ Còn hàng</p>
+@{
+    ViewData["Title"] = Model.Name + " - FlycamStore";
 }
-else
-{
-    <p style="color:red">✖ Hết hàng</p>
-}
+
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none"><i class="bi bi-house me-1"></i> Trang chủ</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Product" asp-action="Index" class="text-decoration-none">Sản phẩm</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <!-- Main Product Detail Card -->
+    <div class="product-detail-card">
+        <div class="row g-5">
+            <!-- Left Column: Product Image Gallery -->
+            <div class="col-lg-6">
+                <div class="detail-img-box">
+                    @if (Model.IsFeatured)
+                    {
+                        <span class="badge-hot position-absolute top-0 start-0 m-3">
+                            <i class="bi bi-fire me-1"></i> SẢN PHẨM NỔI BẬT
+                        </span>
+                    }
+                    <img id="mainProductImg" src="@Model.ImageUrl" onerror="this.src='https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=800&auto=format&fit=crop&q=80'" alt="@Model.Name" class="img-fluid" />
+                </div>
+                
+                <!-- Gallery Thumbnails -->
+                <div class="d-flex gap-3 justify-content-center mt-3">
+                    <button class="btn btn-outline-light border active p-1 rounded-3 overflow-hidden" style="width: 70px; height: 70px;" onclick="document.getElementById('mainProductImg').src='@Model.ImageUrl'">
+                        <img src="@Model.ImageUrl" onerror="this.src='https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=200&auto=format&fit=crop&q=80'" class="w-100 h-100 object-fit-contain" />
+                    </button>
+                    <button class="btn btn-outline-light border p-1 rounded-3 overflow-hidden" style="width: 70px; height: 70px;" onclick="document.getElementById('mainProductImg').src='https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=800&auto=format&fit=crop&q=80'">
+                        <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=200&auto=format&fit=crop&q=80" class="w-100 h-100 object-fit-contain" />
+                    </button>
+                    <button class="btn btn-outline-light border p-1 rounded-3 overflow-hidden" style="width: 70px; height: 70px;" onclick="document.getElementById('mainProductImg').src='https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800&auto=format&fit=crop&q=80'">
+                        <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=200&auto=format&fit=crop&q=80" class="w-100 h-100 object-fit-contain" />
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Product Overview & Buy Actions -->
+            <div class="col-lg-6">
+                <h1 class="detail-title">@Model.Name</h1>
+
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="rating-stars fs-6">
+                        @for (int i = 0; i < (Model.Rating > 0 ? Model.Rating : 5); i++)
+                        {
+                            <i class="bi bi-star-fill"></i>
+                        }
+                        <span class="ms-1 fw-bold text-dark">@Model.Rating.0</span>
+                    </div>
+                    <span class="text-muted">|</span>
+                    <span class="text-muted font-medium">@Model.ReviewCount Đánh giá</span>
+                    <span class="text-muted">|</span>
+                    <span class="text-success font-semibold"><i class="bi bi-shield-check me-1"></i> Đã kiểm định chính hãng</span>
+                </div>
+
+                <!-- Price Box -->
+                <div class="detail-price-panel">
+                    <span class="detail-current-price">@Model.Price.ToString("N0") VNĐ</span>
+                    @if (Model.OldPrice > Model.Price)
+                    {
+                        <span class="detail-old-price">@Model.OldPrice.ToString("N0") đ</span>
+                        <span class="badge bg-danger rounded-pill px-3 py-1 font-bold">
+                            Tiết kiệm @((Model.OldPrice - Model.Price).ToString("N0")) đ
+                        </span>
+                    }
+                </div>
+
+                <!-- Stock Status -->
+                <div class="mb-4">
+                    <span class="fw-bold me-2">Tình trạng:</span>
+                    @if (Model.IsInStock)
+                    {
+                        <span class="badge bg-success-subtle text-success fs-6 px-3 py-2 rounded-pill fw-bold border border-success-subtle">
+                            <i class="bi bi-check-circle-fill me-1"></i> Còn hàng sẵn kho
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger-subtle text-danger fs-6 px-3 py-2 rounded-pill fw-bold border border-danger-subtle">
+                            <i class="bi bi-x-circle-fill me-1"></i> Tạm hết hàng
+                        </span>
+                    }
+                </div>
+
+                <!-- Key Specs Quick Grid -->
+                <div class="spec-list-grid">
+                    <div class="spec-item">
+                        <i class="bi bi-camera-video text-primary me-2"></i>
+                        Camera: <strong>4K HDR Điện ảnh</strong>
+                    </div>
+                    <div class="spec-item">
+                        <i class="bi bi-clock-history text-primary me-2"></i>
+                        Thời gian bay: <strong>~34 Phút</strong>
+                    </div>
+                    <div class="spec-item">
+                        <i class="bi bi-wifi text-primary me-2"></i>
+                        Khoảng cách bay: <strong>12-15 km</strong>
+                    </div>
+                    <div class="spec-item">
+                        <i class="bi bi-radar text-primary me-2"></i>
+                        Cảm biến: <strong>Cảm biến va chạm đa hướng</strong>
+                    </div>
+                </div>
+
+                <!-- Purchase Options Form -->
+                <div class="my-4">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <span class="fw-bold">Số lượng:</span>
+                        <div class="input-group" style="width: 130px;">
+                            <button class="btn btn-outline-secondary" type="button" onclick="let q=document.getElementById('qtyInput'); if(q.value>1) q.value--;">-</button>
+                            <input id="qtyInput" type="text" class="form-control text-center fw-bold" value="1" readonly />
+                            <button class="btn btn-outline-secondary" type="button" onclick="let q=document.getElementById('qtyInput'); q.value++;">+</button>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-3 d-sm-flex">
+                        <button class="btn btn-outline-primary btn-lg rounded-3 flex-fill fw-bold py-3 add-cart-btn" data-id="@Model.Id">
+                            <i class="bi bi-cart-plus fs-5 me-2"></i> Thêm Vào Giỏ Hàng
+                        </button>
+                        <a asp-controller="Checkout" asp-action="BuyNow" asp-route-id="@Model.Id" class="btn btn-danger btn-lg rounded-3 flex-fill fw-bold py-3 shadow">
+                            <i class="bi bi-lightning-fill fs-5 me-2"></i> Mua Ngay
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Store Commitments -->
+                <div class="border-top pt-4 mt-4">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center gap-2 text-secondary small">
+                                <i class="bi bi-truck fs-5 text-primary"></i>
+                                <span>Giao hàng miễn phí toàn quốc</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center gap-2 text-secondary small">
+                                <i class="bi bi-arrow-counterclockwise fs-5 text-primary"></i>
+                                <span>1 Đổi 1 trong 30 ngày</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center gap-2 text-secondary small">
+                                <i class="bi bi-shield-lock fs-5 text-primary"></i>
+                                <span>Bảo hành chính hãng 12 tháng</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center gap-2 text-secondary small">
+                                <i class="bi bi-tools fs-5 text-primary"></i>
+                                <span>Hỗ trợ kỹ thuật trọn đời</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Tabs: Description & Technical Specs -->
+    <div class="bg-white border rounded-4 p-4 shadow-sm">
+        <ul class="nav nav-tabs border-bottom-0 mb-4" id="productTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active fw-bold fs-6 py-3 px-4" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc" type="button" role="tab">
+                    <i class="bi bi-file-text me-2"></i> Mô Tả Chi Tiết
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold fs-6 py-3 px-4" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs" type="button" role="tab">
+                    <i class="bi bi-cpu me-2"></i> Thông Số Kỹ Thuật
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold fs-6 py-3 px-4" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab">
+                    <i class="bi bi-star me-2"></i> Đánh Giá Từ Khách Hàng (@Model.ReviewCount)
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content p-2" id="productTabContent">
+            <!-- Tab 1: Description -->
+            <div class="tab-pane fade show active" id="desc" role="tabpanel">
+                <h5 class="fw-bold mb-3">Tổng quan về sản phẩm @Model.Name</h5>
+                <p class="text-secondary leading-relaxed">
+                    Sản phẩm <strong>@Model.Name</strong> sở hữu thiết kế hiện đại, nhỏ gọn và linh hoạt, giúp bạn ghi lại những khoảnh khắc điện ảnh sống động từ trên không trung. Tích hợp công nghệ truyền dẫn hình ảnh độ phân giải cao và thời gian bay vượt trội.
+                </p>
+                <div class="p-4 bg-light rounded-3 my-3 border">
+                    <h6>📌 Điểm nổi bật nhất:</h6>
+                    <ul class="mb-0 text-secondary">
+                        <li>Hệ thống ống kính sắc nét hỗ trợ ghi hình góc rộng chuẩn điện ảnh.</li>
+                        <li>Trọng lượng tối ưu chuẩn quy định hàng không thương mại.</li>
+                        <li>Tích hợp các chế độ bay thông minh: ActiveTrack, MasterShots, QuickShots, Hyperlapse.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab 2: Specs -->
+            <div class="tab-pane fade" id="specs" role="tabpanel">
+                <h5 class="fw-bold mb-3">Bảng thông số kỹ thuật đầy đủ</h5>
+                <table class="table table-striped table-bordered align-middle">
+                    <tbody>
+                        <tr>
+                            <td width="30%" class="fw-bold bg-light">Tên sản phẩm</td>
+                            <td>@Model.Name</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light">Thương hiệu</td>
+                            <td>Chính hãng FlycamStore Store</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light">Độ phân giải video</td>
+                            <td>4K HDR @@ 60fps / 1080p @@ 120fps</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light">Thời gian bay tối đa</td>
+                            <td>Khoảng 34 đến 45 phút (Tùy phiên bản pin)</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light">Trọng lượng cất cánh</td>
+                            <td>Dưới 249 gram</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light">Kháng gió</td>
+                            <td>Cấp 5 (10.7 m/s)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Tab 3: Reviews -->
+            <div class="tab-pane fade" id="reviews" role="tabpanel">
+                <div class="d-flex align-items-center gap-4 p-4 bg-light rounded-3 mb-4">
+                    <div class="text-center">
+                        <div class="display-4 fw-bold text-warning">@Model.Rating.0</div>
+                        <div class="rating-stars fs-6 justify-content-center">
+                            @for (int i = 0; i < (Model.Rating > 0 ? Model.Rating : 5); i++)
+                            {
+                                <i class="bi bi-star-fill"></i>
+                            }
+                        </div>
+                        <span class="text-muted small">@Model.ReviewCount đánh giá</span>
+                    </div>
+                    <div class="flex-grow-1 border-start ps-4">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span>5 sao</span>
+                            <div class="progress flex-grow-1" style="height: 8px;">
+                                <div class="progress-bar bg-warning" style="width: 90%;"></div>
+                            </div>
+                            <span>90%</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span>4 sao</span>
+                            <div class="progress flex-grow-1" style="height: 8px;">
+                                <div class="progress-bar bg-warning" style="width: 10%;"></div>
+                            </div>
+                            <span>10%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Reviews -->
+                <div class="border-bottom pb-3 mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <strong class="text-dark"><i class="bi bi-person-circle text-primary me-1"></i> Nguyễn Văn Anh</strong>
+                        <span class="text-muted small">15/07/2026</span>
+                    </div>
+                    <div class="rating-stars mb-2" style="font-size: 0.8rem;">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="text-secondary mb-0">Flycam bay rất đầm, quay sắc nét tuyệt vời. Giao hàng hỏa tốc trong 2h thật sự rất thích!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

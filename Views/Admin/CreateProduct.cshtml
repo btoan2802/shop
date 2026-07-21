@@ -1,73 +1,56 @@
-﻿@model Web.Models.Product
+@model Web.Models.Product
 
 @{
-    ViewData["Title"] = "Thêm sản phẩm";
+    ViewData["Title"] = "Thêm sản phẩm mới - Admin";
 }
 
-<h2 class="mb-4">Thêm sản phẩm</h2>
-
-<form method="post">
-
-    <div class="mb-3">
-
-        <label>Tên sản phẩm</label>
-
-        <input asp-for="Name"
-               class="form-control"/>
-
+<div class="container py-4 max-w-700px" style="max-width: 700px;">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h3 class="fw-bold mb-0"><i class="bi bi-plus-circle-fill text-success me-2"></i> Thêm Sản Phẩm Mới</h3>
+        <a asp-action="Products" class="btn btn-outline-secondary rounded-pill px-3">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại
+        </a>
     </div>
 
-    <div class="mb-3">
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Tên sản phẩm Flycam</label>
+                <input asp-for="Name" class="form-control" placeholder="Ví dụ: DJI Mini 4 Pro Fly More Combo" required />
+            </div>
 
-        <label>Giá</label>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Giá bán (VNĐ)</label>
+                    <input asp-for="Price" class="form-control" placeholder="Ví dụ: 18900000" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Giá gốc (VNĐ)</label>
+                    <input asp-for="OldPrice" class="form-control" placeholder="Ví dụ: 21900000" />
+                </div>
+            </div>
 
-        <input asp-for="Price"
-               class="form-control"/>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Đường dẫn hình ảnh (Image URL)</label>
+                <input asp-for="ImageUrl" class="form-control" placeholder="/images/dji-mini4pro.png hoặc https://..." required />
+            </div>
 
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Danh mục sản phẩm</label>
+                <select asp-for="CategoryId" class="form-select">
+                    @if (ViewBag.Categories != null)
+                    {
+                        @foreach (var item in ViewBag.Categories)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-lg w-100 rounded-3 fw-bold shadow">
+                <i class="bi bi-check-circle me-1"></i> Xác Nhận Thêm Sản Phẩm
+            </button>
+        </form>
     </div>
-
-    <div class="mb-3">
-
-        <label>Giá cũ</label>
-
-        <input asp-for="OldPrice"
-               class="form-control"/>
-
-    </div>
-
-    <div class="mb-3">
-
-        <label>Ảnh</label>
-
-        <input asp-for="ImageUrl"
-               class="form-control"/>
-
-    </div>
-
-    <div class="mb-3">
-
-        <label>Danh mục</label>
-
-        <select asp-for="CategoryId"
-                class="form-select">
-
-            @foreach(var item in ViewBag.Categories)
-            {
-                <option value="@item.Id">
-
-                    @item.Name
-
-                </option>
-            }
-
-        </select>
-
-    </div>
-
-    <button class="btn btn-success">
-
-        Thêm sản phẩm
-
-    </button>
-
-</form>
+</div>

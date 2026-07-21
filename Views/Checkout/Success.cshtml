@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "Đặt hàng thành công - FlycamStore";
+    var orderCode = TempData["OrderCode"]?.ToString() ?? "FS888888";
+    var customerName = TempData["CustomerName"]?.ToString() ?? "Khách hàng";
+    var phone = TempData["Phone"]?.ToString() ?? "";
+    var address = TempData["Address"]?.ToString() ?? "";
+    var totalAmount = TempData["TotalAmount"]?.ToString() ?? "0";
+    var paymentMethod = TempData["PaymentMethod"]?.ToString() ?? "Balance";
+    var paymentStatus = TempData["PaymentStatus"]?.ToString() ?? "Thành công";
+}
+
+<div class="container py-5 max-w-800px" style="max-width: 800px;">
+    <div class="bg-white border rounded-4 p-5 shadow-sm text-center">
+        <div class="bg-success-subtle text-success p-3 rounded-circle d-inline-flex align-items-center justify-content-center mb-3 display-4" style="width: 90px; height: 90px;">
+            <i class="bi bi-check-circle-fill"></i>
+        </div>
+
+        <h2 class="fw-bold text-dark mb-2">🎉 ĐẶT HÀNG THÀNH CÔNG!</h2>
+        <p class="text-muted fs-6 mb-4">Cảm ơn <strong>@customerName</strong> đã mua sắm tại FlycamStore. Đơn hàng của bạn đang được tiếp nhận và xử lý.</p>
+
+        <!-- Order Information Card -->
+        <div class="p-4 bg-light rounded-4 border text-start mb-4">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <span class="text-muted small d-block">Mã đơn hàng:</span>
+                    <strong class="fs-5 text-primary">#@orderCode</strong>
+                </div>
+                <div class="col-md-6">
+                    <span class="text-muted small d-block">Trạng thái thanh toán:</span>
+                    <strong class="fs-6 text-success"><i class="bi bi-shield-check me-1"></i> @paymentStatus</strong>
+                </div>
+                <div class="col-md-6">
+                    <span class="text-muted small d-block">Người nhận:</span>
+                    <strong class="text-dark">@customerName (@phone)</strong>
+                </div>
+                <div class="col-md-6">
+                    <span class="text-muted small d-block">Tổng tiền thanh toán:</span>
+                    <strong class="fs-5 text-danger">@totalAmount VNĐ</strong>
+                </div>
+                <div class="col-12">
+                    <span class="text-muted small d-block">Địa chỉ nhận hàng:</span>
+                    <strong class="text-dark">@address</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bank VietQR Instruction Box if Bank payment chosen -->
+        @if (paymentMethod == "Bank")
+        {
+            <div class="p-4 border border-primary-subtle bg-primary-subtle rounded-4 mb-4 text-start">
+                <h5 class="fw-bold text-primary mb-3"><i class="bi bi-qr-code-scan me-2"></i> Hướng Dẫn Thanh Toán VietQR</h5>
+                <div class="row align-items-center g-4">
+                    <div class="col-md-5 text-center">
+                        <img src="https://img.vietqr.io/image/MB-0909999999-compact2.png?amount=@totalAmount.Replace(",", "").Replace(".", "")&addInfo=@orderCode" alt="Mã VietQR Thanh Toán" class="img-fluid rounded-3 border bg-white p-2 shadow-sm" style="max-height: 220px;" />
+                    </div>
+                    <div class="col-md-7">
+                        <ul class="mb-0 text-secondary leading-relaxed small">
+                            <li class="mb-2">Ngân hàng: <strong>MB BANK (NHTMCP Quân Đội)</strong></li>
+                            <li class="mb-2">Số tài khoản: <strong class="text-primary fs-6">0909 999 999</strong></li>
+                            <li class="mb-2">Chủ tài khoản: <strong>FLYCAMSTORE OFFICIAL</strong></li>
+                            <li class="mb-2">Nội dung chuyển khoản: <strong class="text-danger fs-6">@orderCode</strong></li>
+                            <li>Hệ thống sẽ tự động xác nhận đơn hàng ngay khi nhận được tiền.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Actions -->
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold shadow">
+                <i class="bi bi-house-door-fill me-2"></i> Trở Về Trang Chủ
+            </a>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-pill px-4 fw-bold">
+                <i class="bi bi-bag-plus me-2"></i> Tiếp Tục Mua Sắm
+            </a>
+        </div>
+    </div>
+</div>
