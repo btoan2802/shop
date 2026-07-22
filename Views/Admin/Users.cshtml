@@ -80,12 +80,12 @@
                                         <a asp-action="AddBalance" asp-route-id="@item.Id" class="btn btn-outline-success fw-semibold" title="Buff tiền">
                                             <i class="bi bi-wallet2"></i> Nạp tiền
                                         </a>
-                                        <a asp-action="ToggleActive" asp-route-id="@item.Id" class="btn btn-outline-secondary fw-semibold" title="Khóa/Mở tài khoản">
+                                        <button type="button" onclick="toggleActiveUser(@item.Id)" class="btn btn-outline-secondary fw-semibold" title="Khóa/Mở tài khoản">
                                             <i class="bi bi-slash-circle"></i> Khóa/Mở
-                                        </a>
-                                        <a asp-action="DeleteUser" asp-route-id="@item.Id" class="btn btn-outline-danger fw-semibold" onclick="return confirm('Bạn có chắc chắn muốn xóa user này?');" title="Xóa tài khoản">
-                                            <i class="bi bi-trash"></i>
-                                        </a>
+                                        </button>
+                                        <button type="button" onclick="confirmDeleteUser(@item.Id)" class="btn btn-outline-danger fw-semibold" title="Xóa tài khoản">
+                                            <i class="bi bi-trash"></i> Xóa
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -95,4 +95,37 @@
             </table>
         </div>
     </div>
-</div>
+</div>
+
+<form id="postActionForm" method="post" style="display:none;">
+    @Html.AntiForgeryToken()
+</form>
+
+@section Scripts {
+    <script>
+        function confirmDeleteUser(userId) {
+            Swal.fire({
+                title: 'Xác nhận xóa tài khoản?',
+                text: "Tài khoản và toàn bộ lịch sử liên quan sẽ bị xóa vĩnh viễn!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Đồng ý xóa',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    var form = document.getElementById('postActionForm');
+                    form.action = '/Admin/DeleteUser/' + userId;
+                    form.submit();
+                }
+            });
+        }
+
+        function toggleActiveUser(userId) {
+            var form = document.getElementById('postActionForm');
+            form.action = '/Admin/ToggleActive/' + userId;
+            form.submit();
+        }
+    </script>
+}

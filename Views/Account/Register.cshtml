@@ -1,0 +1,77 @@
+@model Web.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký tài khoản - FlycamStore";
+}
+
+<div class="container py-5 max-w-600px" style="max-width: 550px;">
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="bg-dark text-white p-4 text-center">
+            <h3 class="fw-extrabold mb-1">📝 ĐĂNG KÝ TÀI KHOẢN</h3>
+            <p class="text-light-50 mb-0 small">Tạo tài khoản mới để trải nghiệm dịch vụ tại FlycamStore</p>
+        </div>
+
+        <div class="p-4 p-md-5 bg-white">
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger rounded-3 mb-4 d-flex align-items-center shadow-sm">
+                    <i class="bi bi-exclamation-triangle-fill fs-5 me-2"></i>
+                    <div>@ViewBag.Error</div>
+                </div>
+            }
+
+            <form asp-action="Register" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Họ và tên <span class="text-danger">*</span></label>
+                    <input asp-for="FullName" class="form-control form-control-lg fs-6" placeholder="Ví dụ: Nguyen Van A" required />
+                    <span asp-validation-for="FullName" class="text-danger small"></span>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tên đăng nhập <span class="text-danger">*</span></label>
+                        <input asp-for="UserName" class="form-control form-control-lg fs-6" placeholder="Tên đăng nhập..." required />
+                        <span asp-validation-for="UserName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+                        <input asp-for="Email" type="email" class="form-control form-control-lg fs-6" placeholder="name@example.com" required />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Mật khẩu <span class="text-danger">*</span></label>
+                        <input asp-for="Password" type="password" class="form-control form-control-lg fs-6" placeholder="Tối thiểu 6 ký tự" required />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Xác nhận mật khẩu <span class="text-danger">*</span></label>
+                        <input asp-for="ConfirmPassword" type="password" class="form-control form-control-lg fs-6" placeholder="Nhập lại mật khẩu" required />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Số điện thoại</label>
+                    <input asp-for="Phone" class="form-control form-control-lg fs-6" placeholder="0909xxxxxx" />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Địa chỉ giao hàng</label>
+                    <input asp-for="Address" class="form-control form-control-lg fs-6" placeholder="Địa chỉ mặc định nhận hàng..." />
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold py-3 shadow mb-3">
+                    <i class="bi bi-person-plus-fill me-2"></i> TẠO TÀI KHOẢN NGAY
+                </button>
+
+                <div class="text-center">
+                    <span class="text-muted small">Đã có tài khoản?</span>
+                    <a asp-controller="Account" asp-action="Login" class="fw-bold text-primary text-decoration-none ms-1">Đăng nhập tại đây</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

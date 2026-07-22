@@ -1,0 +1,68 @@
+@model Web.Models.Voucher
+
+@{
+    ViewData["Title"] = "Tạo Voucher mới - Admin";
+}
+
+<div class="container py-4 max-w-600px" style="max-width: 650px;">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h3 class="fw-bold mb-0"><i class="bi bi-ticket-perforated text-info me-2"></i> Tạo Mã Khuyến Mãi (Voucher)</h3>
+        <a asp-action="Vouchers" class="btn btn-outline-secondary rounded-pill px-3">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại
+        </a>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger rounded-3 mb-3">@ViewBag.Error</div>
+    }
+
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+        <form asp-action="CreateVoucher" method="post">
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Mã Code Voucher (Viết hoa, viết liền không dấu)</label>
+                <input asp-for="Code" class="form-control form-control-lg font-monospace text-uppercase" placeholder="Ví dụ: FLYCAM2026, FREESHIP50K..." required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Tên chương trình ưu đãi</label>
+                <input asp-for="Title" class="form-control" placeholder="Ví dụ: Ưu đãi hè giảm 100K cho đơn Flycam" required />
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Loại giảm giá</label>
+                    <select asp-for="DiscountType" class="form-select">
+                        <option value="Amount">💵 Giảm tiền mặt cố định (VNĐ)</option>
+                        <option value="Percent">🏷️ Giảm theo phần trăm (%)</option>
+                        <option value="Shipping">🚚 Giảm ship cố định (VNĐ)</option>
+                        <option value="ShippingPercent">🚚 Giảm ship theo phần trăm (%)</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Giá trị giảm (VNĐ hoặc %)</label>
+                    <input asp-for="DiscountValue" type="number" class="form-control" placeholder="Ví dụ: 100000 hoặc 10" required />
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Áp dụng cho đơn từ (VNĐ)</label>
+                    <input asp-for="MinOrderAmount" type="number" class="form-control" placeholder="Ví dụ: 500000" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Mức giảm tối đa (VNĐ)</label>
+                    <input asp-for="MaxDiscountAmount" type="number" class="form-control" placeholder="Ví dụ: 500000 (Chỉ cho %)" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Hạn sử dụng</label>
+                    <input asp-for="ExpiryDate" type="date" class="form-control" required value="@DateTime.Now.AddMonths(1).ToString("yyyy-MM-dd")" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-info text-white btn-lg w-100 rounded-pill fw-bold py-3 shadow">
+                <i class="bi bi-check-circle-fill me-1"></i> XÁC NHẬN TẠO VOUCHER
+            </button>
+        </form>
+    </div>
+</div>

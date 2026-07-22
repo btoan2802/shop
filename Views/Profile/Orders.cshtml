@@ -1,0 +1,197 @@
+@model List<Web.Models.Order>
+@{
+    ViewData["Title"] = "Đơn hàng đã đặt - FlycamStore";
+    var details = ViewBag.OrderDetails as List<Web.Models.OrderDetail> ?? new List<Web.Models.OrderDetail>();
+}
+
+<div class="container py-5">
+    <div class="row">
+        <!-- Sidebar Menu -->
+        <div class="col-lg-3 mb-4">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-light">
+                <div class="text-center py-3">
+                    <div class="bg-primary text-white d-inline-flex align-items-center justify-content-center rounded-circle fs-2 mb-2" style="width: 70px; height: 70px;">
+                        <i class="bi bi-person"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">@Context.Session.GetString("UserName")</h5>
+                    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 text-uppercase small font-bold">Khách hàng</span>
+                </div>
+                <hr class="text-muted">
+                <div class="nav flex-column nav-pills gap-2">
+                    <a class="nav-link text-dark py-2 px-3 rounded-3" asp-controller="Profile" asp-action="Index">
+                        <i class="bi bi-person-vcard me-2 text-primary"></i> Thông tin cá nhân
+                    </a>
+                    <a class="nav-link active text-white py-2 px-3 rounded-3" asp-controller="Profile" asp-action="Orders">
+                        <i class="bi bi-bag-check-fill me-2"></i> Đơn hàng đã mua
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h4 class="fw-bold text-dark mb-1"><i class="bi bi-bag-heart-fill text-danger me-2"></i> Lịch Sử Đơn Hàng Đã Mua</h4>
+                <p class="text-muted small mb-4">Theo dõi trạng thái giao hàng, kiểm tra chi tiết sản phẩm đã thanh toán</p>
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+                        <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["ErrorMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                @if (Model == null || !Model.Any())
+                {
+                    <div class="text-center py-5">
+                        <img src="https://img.icons8.com/fancy/100/shopping-bag.png" alt="Empty Bag" class="mb-3 opacity-75">
+                        <h5 class="text-secondary fw-semibold">Bạn chưa đặt mua đơn hàng nào.</h5>
+                        <p class="text-muted small">Hãy quay lại trang chủ và khám phá những mẫu Flycam chất lượng nhất nhé!</p>
+                        <a asp-controller="Product" asp-action="Index" class="btn btn-primary rounded-pill px-4 mt-2">
+                            <i class="bi bi-shop me-1"></i> Xem danh sách sản phẩm
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="accordion" id="ordersAccordion">
+                        @foreach (var order in Model)
+                        {
+                            var orderItems = details.Where(od => od.OrderId == order.Id).ToList();
+                            string accordionId = $"collapse{order.Id}";
+                            string headerId = $"heading{order.Id}";
+
+                            // Badge class logic
+                            string badgeClass = "bg-warning-subtle text-warning border border-warning-subtle";
+                            if (order.Status == "Hoàn thành" || order.Status.Contains("thành công"))
+                            {
+                                badgeClass = "bg-success-subtle text-success border border-success-subtle";
+                            }
+                            else if (order.Status == "Đang giao" || order.Status.Contains("Đang giao"))
+                            {
+                                badgeClass = "bg-info-subtle text-info border border-info-subtle";
+                            }
+                            else if (order.Status == "Đang xử lý" || order.Status.Contains("xử lý") || order.Status.Contains("Trừ ví"))
+                            {
+                                badgeClass = "bg-primary-subtle text-primary border border-primary-subtle";
+                            }
+                            else if (order.Status == "Đã hủy" || order.Status.Contains("hủy") || order.Status.Contains("Hủy"))
+                            {
+                                badgeClass = "bg-danger-subtle text-danger border border-danger-subtle";
+                            }
+
+                            <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                                <h2 class="accordion-header" id="@headerId">
+                                    <button class="accordion-button collapsed py-3" type="button" data-bs-toggle="collapse" data-bs-target="#@accordionId" aria-expanded="false" aria-controls="@accordionId">
+                                        <div class="w-100 d-flex flex-wrap align-items-center justify-content-between pe-3">
+                                            <div class="d-flex align-items-center gap-3">
+                                                <span class="fw-bold text-primary">#FS@(order.Id.ToString("D6"))</span>
+                                                <span class="text-muted small">@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</span>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-3 mt-1 mt-md-0">
+                                                <span class="badge @badgeClass py-1 px-2 rounded-pill">@order.Status</span>
+                                                <strong class="text-danger">@order.TotalPrice.ToString("N0") VNĐ</strong>
+                                            </div>
+                                        </div>
+                                    </button>
+                                </h2>
+                                <div id="@accordionId" class="accordion-collapse collapse" aria-labelledby="@headerId" data-bs-parent="#ordersAccordion">
+                                    <div class="accordion-body bg-light-subtle">
+                                        <!-- Receiver Info -->
+                                        <div class="row g-3 mb-4 p-3 rounded bg-light">
+                                            <div class="col-md-5">
+                                                <h6 class="fw-bold text-secondary mb-2"><i class="bi bi-person-fill text-primary me-1"></i> Thông tin người nhận</h6>
+                                                <p class="mb-1 text-dark"><strong>Họ tên:</strong> @order.ReceiverName</p>
+                                                <p class="mb-0 text-dark"><strong>Số điện thoại:</strong> @order.ReceiverPhone</p>
+                                            </div>
+                                            <div class="col-md-5">
+                                                <h6 class="fw-bold text-secondary mb-2"><i class="bi bi-geo-alt-fill text-danger me-1"></i> Địa chỉ nhận hàng</h6>
+                                                <p class="mb-0 text-dark small">@order.ShippingAddress</p>
+                                            </div>
+                                            <div class="col-md-2 d-flex align-items-center justify-content-end">
+                                                @if (order.Status == "Chờ xử lý" || order.Status.Contains("Chờ") || order.Status.Contains("Trừ ví") || order.Status.Contains("Chờ thanh toán"))
+                                                {
+                                                    <form asp-action="CancelOrder" method="post" onsubmit="return confirmCancel(event, this);">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@order.Id" />
+                                                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold">Hủy Đơn</button>
+                                                    </form>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <!-- Item List -->
+                                        <h6 class="fw-bold mb-3"><i class="bi bi-box-seam me-1"></i> Chi tiết sản phẩm đã mua</h6>
+                                        <div class="table-responsive">
+                                            <table class="table align-middle table-sm border mb-0">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>Sản Phẩm</th>
+                                                        <th class="text-center" width="100">Số Lượng</th>
+                                                        <th class="text-end" width="150">Đơn Giá</th>
+                                                        <th class="text-end" width="150">Thành Tiền</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @if (orderItems.Any())
+                                                    {
+                                                        foreach (var item in orderItems)
+                                                        {
+                                                            <tr>
+                                                                <td>
+                                                                    <span class="fw-semibold text-dark">@item.ProductName</span>
+                                                                </td>
+                                                                <td class="text-center text-dark">@item.Quantity</td>
+                                                                <td class="text-end text-secondary">@item.UnitPrice.ToString("N0")đ</td>
+                                                                <td class="text-end fw-bold text-dark">@((item.UnitPrice * item.Quantity).ToString("N0"))đ</td>
+                                                            </tr>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        <tr>
+                                                            <td colspan="4" class="text-center text-muted py-2">Không tìm thấy thông tin sản phẩm snapshot.</td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function confirmCancel(e, form) {
+        e.preventDefault();
+        Swal.fire({
+            title: 'Hủy đơn hàng?',
+            text: 'Bạn có chắc chắn muốn hủy đơn hàng này không? Tiền đã thanh toán qua ví tài khoản sẽ được hoàn lại lập tức.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Đồng ý hủy',
+            cancelButtonText: 'Bỏ qua'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                form.submit();
+            }
+        });
+        return false;
+    }
+</script>

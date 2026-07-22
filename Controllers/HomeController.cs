@@ -7,24 +7,17 @@ namespace Web.Controllers
 {
     public class HomeController : Controller
     {
-        private AppDbContext CreateContext()
+        private readonly AppDbContext _context;
+
+        public HomeController(AppDbContext context)
         {
-            var connectionString = Environment.GetEnvironmentVariable("DefaultConnection");
-            if (string.IsNullOrEmpty(connectionString))
-            {
-                connectionString = "Server=(localdb)\\mssqllocaldb;Database=FlycamStoreDB;Trusted_Connection=True;MultipleActiveResultSets=true";
-            }
-
-            var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
-            optionsBuilder.UseSqlServer(connectionString);
-
-            return new AppDbContext(optionsBuilder.Options);
+            _context = context;
         }
 
         public IActionResult Index(int? categoryId, string? keyword)
         {
-            using var context = CreateContext();
-            var products = context.Products.AsQueryable();
+            var context = _context;
+            var products = context.Products.AsNoTracking().AsQueryable();
 
             // Lọc theo danh mục
             if (categoryId != null)
@@ -40,8 +33,8 @@ namespace Web.Controllers
 
             var vm = new HomeViewModel
             {
-                Products = products.ToList(),
-                Categories = context.Categories.ToList()
+                Products = products.OrderBy(p => p.Id).Take(8).ToList(),
+                Categories = context.Categories.AsNoTracking().ToList()
             };
 
             return View(vm);

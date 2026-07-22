@@ -1,6 +1,35 @@
-.vs/
-bin/
-obj/
+## Visual Studio / dotnet template
 
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Log]/
+[Logs]/
+
+# Visual Studio files
+.vs/
 *.user
 *.suo
+*.userosscache
+*.sln.docstates
+
+# SQL Server files
+*.mdf
+*.ldf
+*.sdf
+
+# User appsettings overrides
+appsettings.Development.json
+
+# Rider / IntelliJ Rider
+.idea/
+*.sln.iml

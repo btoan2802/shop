@@ -1,0 +1,95 @@
+@model List<Web.Models.ProductAuditLog>
+
+@{
+    ViewData["Title"] = "Lịch sử thao tác sản phẩm - Admin";
+}
+
+<div class="container py-4">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-journal-text text-purple me-2"></i> Lịch Sử Thao Tác Sản Phẩm (Audit Log)</h2>
+            <p class="text-muted mb-0">Theo dõi chi tiết ID & Username nhân viên đã tạo/chỉnh sửa/xóa sản phẩm</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại Bảng điều khiển
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="bg-dark text-white">
+                    <tr>
+                        <th scope="col" class="ps-4">Mã Log</th>
+                        <th scope="col">Hành Động</th>
+                        <th scope="col">Sản Phẩm</th>
+                        <th scope="col">Nhân Viên Thực Hiện</th>
+                        <th scope="col">Thời Gian</th>
+                        <th scope="col" class="pe-4">Chi Tiết Thay Đổi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var log in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 font-bold text-muted">#LOG-@log.Id</td>
+                                <td>
+                                    @if (log.ActionType == "CREATE")
+                                    {
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
+                                            <i class="bi bi-plus-circle-fill me-1"></i> THÊM MỚI
+                                        </span>
+                                    }
+                                    else if (log.ActionType == "UPDATE")
+                                    {
+                                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-3 py-2 rounded-pill">
+                                            <i class="bi bi-pencil-square me-1"></i> CẬP NHẬT
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2 rounded-pill">
+                                            <i class="bi bi-trash-fill me-1"></i> XÓA
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    <strong class="text-dark">@log.ProductName</strong>
+                                    <div class="small text-muted">Product ID: #@log.ProductId</div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width:36px; height:36px;">
+                                            @log.UserName.Substring(0, 1).ToUpper()
+                                        </div>
+                                        <div>
+                                            <strong class="text-dark d-block">@log.UserName</strong>
+                                            <small class="text-primary fw-semibold">ID Nhân viên: #@log.UserId</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-muted small">
+                                    <i class="bi bi-clock me-1"></i> @log.ActionDate.ToString("dd/MM/yyyy HH:mm:ss")
+                                </td>
+                                <td class="pe-4 small text-secondary">
+                                    @log.Details
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="bi bi-inbox fs-1 text-muted d-block mb-2"></i>
+                                Chưa có lịch sử thao tác sản phẩm nào được ghi nhận.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

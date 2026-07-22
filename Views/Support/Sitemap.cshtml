@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Sitemap - FlycamStore";
+}
+
+<div class="container py-5">
+    <div class="card border-0 shadow-sm rounded-4 p-5 bg-white">
+        <h2 class="fw-bold mb-1 text-primary"><i class="bi bi-map-fill me-2"></i> Bản Đồ Trang Web (Sitemap)</h2>
+        <p class="text-muted small mb-4">Sơ đồ cấu trúc liên kết các luồng chức năng trên FlycamStore</p>
+        <hr class="my-4">
+
+        <div class="row g-4 mt-2">
+            <div class="col-md-4">
+                <h6 class="fw-bold text-dark border-bottom pb-2"><i class="bi bi-compass me-1 text-primary"></i> Trang chính & Sản phẩm</h6>
+                <ul class="list-unstyled leading-loose small text-secondary">
+                    <li><a asp-controller="Home" asp-action="Index" class="text-decoration-none text-secondary hover-primary">Trang chủ cửa hàng</a></li>
+                    <li><a asp-controller="Product" asp-action="Index" class="text-decoration-none text-secondary hover-primary">Danh sách sản phẩm Flycam</a></li>
+                    <li><a asp-controller="Cart" asp-action="Index" class="text-decoration-none text-secondary hover-primary">Giỏ hàng của bạn</a></li>
+                    <li><a asp-controller="Checkout" asp-action="Index" class="text-decoration-none text-secondary hover-primary">Trang thanh toán đặt hàng</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6 class="fw-bold text-dark border-bottom pb-2"><i class="bi bi-person-gear me-1 text-success"></i> Tài khoản & Cá nhân</h6>
+                <ul class="list-unstyled leading-loose small text-secondary">
+                    <li><a asp-controller="Account" asp-action="Login" class="text-decoration-none text-secondary hover-primary">Đăng nhập tài khoản</a></li>
+                    <li><a asp-controller="Account" asp-action="Register" class="text-decoration-none text-secondary hover-primary">Đăng ký thành viên mới</a></li>
+                    <li><a asp-controller="Profile" asp-action="Index" class="text-decoration-none text-secondary hover-primary">Quản lý hồ sơ cá nhân</a></li>
+                    <li><a asp-controller="Profile" asp-action="Orders" class="text-decoration-none text-secondary hover-primary">Theo dõi lịch sử đơn hàng</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6 class="fw-bold text-dark border-bottom pb-2"><i class="bi bi-info-circle me-1 text-warning"></i> Thông tin hỗ trợ</h6>
+                <ul class="list-unstyled leading-loose small text-secondary">
+                    <li><a asp-controller="Support" asp-action="Instruction" class="text-decoration-none text-secondary hover-primary">Hướng dẫn mua hàng từ xa</a></li>
+                    <li><a asp-controller="Support" asp-action="Warranty" class="text-decoration-none text-secondary hover-primary">Chính sách bảo hành 1 đổi 1</a></li>
+                    <li><a asp-controller="Support" asp-action="Repair" class="text-decoration-none text-secondary hover-primary">Trung tâm sửa chữa Flycam</a></li>
+                    <li><a asp-controller="Support" asp-action="Terms" class="text-decoration-none text-secondary hover-primary">Điều khoản sử dụng</a></li>
+                    <li><a asp-controller="Support" asp-action="Privacy" class="text-decoration-none text-secondary hover-primary">Chính sách bảo mật</a></li>
+                    <li><a asp-controller="Support" asp-action="ReturnPolicy" class="text-decoration-none text-secondary hover-primary">Chính sách đổi trả hàng</a></li>
+                    <li><a asp-controller="Support" asp-action="Faq" class="text-decoration-none text-secondary hover-primary">Hỏi đáp thường gặp FAQ</a></li>
+                    <li><a asp-controller="Support" asp-action="Contact" class="text-decoration-none text-secondary hover-primary">Liên hệ & Gửi tin nhắn</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

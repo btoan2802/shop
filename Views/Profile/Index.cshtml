@@ -13,15 +13,23 @@
         </ol>
     </nav>
 
-    <div class="profile-card">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success rounded-3 mb-4 d-flex align-items-center shadow-sm">
+            <i class="bi bi-check-circle-fill fs-5 me-2"></i>
+            <div>@TempData["Success"]</div>
+        </div>
+    }
+
+    <div class="profile-card bg-white p-4 p-md-5 rounded-4 shadow-sm border">
         <div class="row align-items-center mb-4 pb-4 border-bottom g-4">
             <div class="col-md-3 text-center">
-                <div class="profile-avatar-box">
-                    <i class="bi bi-person-fill"></i>
+                <div class="profile-avatar-box mb-2">
+                    <i class="bi bi-person-circle display-4 text-primary"></i>
                 </div>
                 <h5 class="fw-bold mb-1">@Model.FullName</h5>
                 <span class="badge bg-primary px-3 py-1 rounded-pill">
-                    @(Model.RoleId == 1 ? "Quản trị viên (Admin)" : "Khách hàng thân thiết")
+                    @(Model.RoleId == 1 ? "Quản trị viên (Admin)" : Model.RoleId == 2 ? "Nhân viên (Employee)" : "Khách hàng")
                 </span>
             </div>
 
@@ -40,43 +48,50 @@
             </div>
         </div>
 
-        <h5 class="fw-bold mb-3"><i class="bi bi-person-lines-fill text-primary me-2"></i> Thông Tin Tài Khoản</h5>
+        <h5 class="fw-bold mb-4"><i class="bi bi-pencil-square text-primary me-2"></i> Cập Nhật Thông Tin Cá Nhân</h5>
 
-        <div class="row g-3">
-            <div class="col-md-6">
-                <div class="p-3 border rounded-3 bg-white">
-                    <label class="text-muted small d-block">Tên đăng nhập (Username)</label>
-                    <strong class="fs-6 text-dark">@Model.UserName</strong>
+        <form asp-controller="Profile" asp-action="UpdateProfile" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Tên đăng nhập (Username)</label>
+                    <!-- Username is strictly READONLY and CANNOT be edited -->
+                    <input type="text" class="form-control bg-light text-muted fw-bold" value="@Model.UserName" readonly disabled title="Tên đăng nhập cố định, không được phép thay đổi" />
+                    <small class="text-muted"><i class="bi bi-lock-fill me-1"></i> Tên đăng nhập cố định, không thể thay đổi</small>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Họ và tên</label>
+                    <input asp-for="FullName" class="form-control" required />
                 </div>
             </div>
 
-            <div class="col-md-6">
-                <div class="p-3 border rounded-3 bg-white">
-                    <label class="text-muted small d-block">Họ và tên</label>
-                    <strong class="fs-6 text-dark">@(string.IsNullOrEmpty(Model.FullName) ? "Chưa cập nhật" : Model.FullName)</strong>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Địa chỉ Email</label>
+                    <input asp-for="Email" type="email" class="form-control" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Số điện thoại</label>
+                    <input asp-for="Phone" class="form-control" placeholder="Ví dụ: 0909999999" />
                 </div>
             </div>
 
-            <div class="col-md-6">
-                <div class="p-3 border rounded-3 bg-white">
-                    <label class="text-muted small d-block">Địa chỉ Email</label>
-                    <strong class="fs-6 text-dark">@(string.IsNullOrEmpty(Model.Email) ? "Chưa cập nhật" : Model.Email)</strong>
-                </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Địa chỉ giao hàng mặc định</label>
+                <input asp-for="Address" class="form-control" placeholder="Nhập địa chỉ giao nhận..." />
             </div>
 
-            <div class="col-md-6">
-                <div class="p-3 border rounded-3 bg-white">
-                    <label class="text-muted small d-block">Số điện thoại</label>
-                    <strong class="fs-6 text-dark">@(string.IsNullOrEmpty(Model.Phone) ? "Chưa cập nhật" : Model.Phone)</strong>
-                </div>
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Đổi mật khẩu mới (Nếu không đổi hãy để trống)</label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="Mật khẩu mới..." value="@Model.Password" />
             </div>
 
-            <div class="col-12">
-                <div class="p-3 border rounded-3 bg-white">
-                    <label class="text-muted small d-block">Địa chỉ giao hàng mặc định</label>
-                    <strong class="fs-6 text-dark">@(string.IsNullOrEmpty(Model.Address) ? "Chưa cập nhật địa chỉ" : Model.Address)</strong>
-                </div>
-            </div>
-        </div>
+            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold px-5 shadow">
+                <i class="bi bi-save me-2"></i> LƯU THÔNG TIN CÁ NHÂN
+            </button>
+        </form>
     </div>
-</div>
+</div>

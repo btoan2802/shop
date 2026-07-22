@@ -1,116 +1,354 @@
-@{
+﻿@{
     ViewData["Title"] = "Bảng điều khiển Quản trị - FlycamStore";
+    int roleId = Context.Session.GetInt32("RoleId") ?? 0;
+    decimal revToday = ViewBag.RevenueToday ?? 0m;
+    decimal revWeek = ViewBag.RevenueWeek ?? 0m;
+    decimal revMonth = ViewBag.RevenueMonth ?? 0m;
+    decimal revYear = ViewBag.RevenueYear ?? 0m;
+    decimal revTotal = ViewBag.TotalRevenue ?? 0m;
 }
 
 <div class="container py-4">
     <!-- Header Title -->
     <div class="d-flex align-items-center justify-content-between mb-4">
         <div>
-            <h2 class="fw-bold mb-1"><i class="bi bi-speedometer2 text-primary me-2"></i> Bảng Điều Khiển Quản Trị</h2>
-            <p class="text-muted mb-0">Tổng quan tình hình kinh doanh & quản lý hệ thống FlycamStore</p>
+            <h2 class="fw-bold mb-1">
+                @if (roleId == 1)
+                {
+                    <span class="text-primary"><i class="bi bi-speedometer2 me-2"></i> Bảng Điều Khiển Quản Trị (Admin)</span>
+                }
+                else
+                {
+                    <span class="text-success"><i class="bi bi-person-badge-fill me-2"></i> Bảng Điều Khiển Nhân Viên (Employee)</span>
+                }
+            </h2>
+            <p class="text-muted mb-0">
+                @(roleId == 1 ? "Thống kê doanh thu thực tế & quản lý toàn bộ hệ thống" : "Khu vực dành cho nhân viên: Thêm mới & chỉnh sửa thông tin sản phẩm Flycam")
+            </p>
         </div>
         <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary rounded-pill">
             <i class="bi bi-eye me-1"></i> Xem giao diện khách hàng
         </a>
     </div>
 
-    <!-- Stat Metrics Cards -->
-    <div class="row g-4 mb-5">
-        <div class="col-md-4">
-            <div class="admin-stat-card blue">
-                <div>
-                    <p>TỔNG TÀI KHOẢN (USERS)</p>
-                    <h3>@ViewBag.TotalUsers</h3>
+    @if (roleId == 1)
+    {
+        <!-- ADMIN ONLY: Revenue Analytics Cards (Ngày / Tuần / Tháng / Năm) -->
+        <h5 class="fw-bold mb-3"><i class="bi bi-graph-up-arrow text-success me-2"></i> Thống Kê Doanh Thu</h5>
+        <div class="row g-3 mb-5">
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-primary text-white h-100">
+                    <span class="text-white-50 small fw-bold text-uppercase">HÔM NAY</span>
+                    <h3 class="fw-extrabold my-2">@revToday.ToString("N0") đ</h3>
+                    <small class="text-white-50"><i class="bi bi-calendar-event me-1"></i> Doanh thu trong ngày</small>
                 </div>
-                <div class="admin-stat-icon">
-                    <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-success text-white h-100">
+                    <span class="text-white-50 small fw-bold text-uppercase">TUẦN NÀY</span>
+                    <h3 class="fw-extrabold my-2">@revWeek.ToString("N0") đ</h3>
+                    <small class="text-white-50"><i class="bi bi-calendar-week me-1"></i> 7 ngày gần nhất</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-warning text-dark h-100">
+                    <span class="text-dark-50 small fw-bold text-uppercase">THÁNG NÀY</span>
+                    <h3 class="fw-extrabold my-2">@revMonth.ToString("N0") đ</h3>
+                    <small class="text-dark-50"><i class="bi bi-calendar-month me-1"></i> Trong tháng @DateTime.Now.Month</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-dark text-white h-100">
+                    <span class="text-white-50 small fw-bold text-uppercase">TỔNG NĂM @DateTime.Now.Year</span>
+                    <h3 class="fw-extrabold my-2 text-warning">@revYear.ToString("N0") đ</h3>
+                    <small class="text-white-50"><i class="bi bi-cash-stack me-1"></i> Tích lũy cả năm</small>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="admin-stat-card green">
-                <div>
-                    <p>SẢN PHẨM KHỔ</p>
-                    <h3>@ViewBag.TotalProducts</h3>
+        <!-- Stat Metrics Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="admin-stat-card blue">
+                    <div>
+                        <p>TỔNG TÀI KHOẢN (USERS)</p>
+                        <h3>@ViewBag.TotalUsers</h3>
+                    </div>
+                    <div class="admin-stat-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
                 </div>
-                <div class="admin-stat-icon">
-                    <i class="bi bi-box-seam-fill"></i>
+            </div>
+
+            <div class="col-md-4">
+                <div class="admin-stat-card green">
+                    <div>
+                        <p>SẢN PHẨM KHỔ</p>
+                        <h3>@ViewBag.TotalProducts</h3>
+                    </div>
+                    <div class="admin-stat-icon">
+                        <i class="bi bi-box-seam-fill"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="admin-stat-card amber">
+                    <div>
+                        <p>ĐƠN HÀNG HỆ THỐNG</p>
+                        <h3>@ViewBag.TotalOrders</h3>
+                    </div>
+                    <div class="admin-stat-icon">
+                        <i class="bi bi-bag-check-fill"></i>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="admin-stat-card amber">
-                <div>
-                    <p>ĐƠN HÀNG HỆ THỐNG</p>
-                    <h3>@ViewBag.TotalOrders</h3>
+        <!-- Chart.js Analytics Row -->
+        <div class="row g-4 mb-5">
+            <!-- Monthly Revenue Chart -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-bar-chart-line-fill text-primary me-2"></i> Doanh thu theo các tháng (Năm @DateTime.Now.Year)</h5>
+                    <div style="position: relative; height: 320px;">
+                        <canvas id="monthlyRevenueChart"></canvas>
+                    </div>
                 </div>
-                <div class="admin-stat-icon">
-                    <i class="bi bi-bag-check-fill"></i>
+            </div>
+            <!-- Top Selling Products Chart -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-pie-chart-fill text-success me-2"></i> Top 5 Sản phẩm bán chạy</h5>
+                    <div style="position: relative; height: 320px;">
+                        <canvas id="topProductsChart"></canvas>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Quick Navigation Management Cards -->
-    <h5 class="fw-bold mb-3"><i class="bi bi-grid-3x3-gap-fill text-primary me-2"></i> Chức Năng Quản Lý</h5>
+        <!-- Admin Management Cards -->
+        <h5 class="fw-bold mb-3"><i class="bi bi-grid-3x3-gap-fill text-primary me-2"></i> Chức Năng Quản Lý Quản Trị Viên</h5>
 
-    <div class="row g-4">
-        <div class="col-md-3">
-            <a asp-action="Users" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="bg-primary-subtle text-primary p-3 rounded-3 fs-3">
-                        <i class="bi bi-person-gear"></i>
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <a asp-action="Users" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-primary-subtle text-primary p-3 rounded-3 fs-3">
+                            <i class="bi bi-person-gear"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Quản lý User</h6>
+                            <small class="text-muted">Danh sách tài khoản & số dư</small>
+                        </div>
                     </div>
-                    <div>
-                        <h6 class="fw-bold mb-1">Quản lý User</h6>
-                        <small class="text-muted">Danh sách tài khoản & số dư</small>
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a asp-controller="Admin" asp-action="Products" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-success-subtle text-success p-3 rounded-3 fs-3">
+                            <i class="bi bi-boxes"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Quản lý Sản Phẩm</h6>
+                            <small class="text-muted">Thêm, sửa, xóa Flycam</small>
+                        </div>
                     </div>
-                </div>
-            </a>
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a asp-controller="Admin" asp-action="Categories" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-warning-subtle text-warning p-3 rounded-3 fs-3">
+                            <i class="bi bi-folder-symlink"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Quản lý Danh Mục</h6>
+                            <small class="text-muted">Phân loại sản phẩm</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a asp-action="Orders" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-danger-subtle text-danger p-3 rounded-3 fs-3">
+                            <i class="bi bi-cart-check"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Quản lý Đơn Hàng</h6>
+                            <small class="text-muted">Theo dõi trạng thái đơn</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
         </div>
 
-        <div class="col-md-3">
-            <a asp-controller="Admin" asp-action="Products" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="bg-success-subtle text-success p-3 rounded-3 fs-3">
-                        <i class="bi bi-boxes"></i>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <a asp-action="Vouchers" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift bg-light">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-info-subtle text-info p-3 rounded-3 fs-3">
+                            <i class="bi bi-ticket-perforated-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">🎫 Quản lý Mã Giảm Giá & Voucher</h6>
+                            <small class="text-muted">Tạo voucher giảm giá sản phẩm / Miễn phí vận chuyển (Freeship)</small>
+                        </div>
                     </div>
-                    <div>
-                        <h6 class="fw-bold mb-1">Quản lý Sản Phẩm</h6>
-                        <small class="text-muted">Thêm, sửa, xóa Flycam</small>
+                </a>
+            </div>
+
+            <div class="col-md-6">
+                <a asp-action="ProductLogs" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift bg-light">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-purple-subtle text-purple p-3 rounded-3 fs-3">
+                            <i class="bi bi-journal-text"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">📜 Lịch Sử Thao Tác Sản Phẩm</h6>
+                            <small class="text-muted">Kiểm soát ID & Username Nhân viên/Admin đã Thêm/Sửa sản phẩm</small>
+                        </div>
                     </div>
-                </div>
-            </a>
+                </a>
+            </div>
+            <div class="col-md-6">
+                <a asp-controller="Chat" asp-action="AdminChats" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift bg-light">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-info-subtle text-info p-3 rounded-3 fs-3">
+                            <i class="bi bi-chat-dots-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Chat Tu Van Khach Hang</h6>
+                            <small class="text-muted">Xem va phan hoi tin nhan ho tro tu khach hang</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- EMPLOYEE ONLY: Only Product Management is available -->
+        <div class="alert alert-info rounded-4 p-4 mb-4 d-flex align-items-center gap-3">
+            <i class="bi bi-info-circle-fill fs-2 text-info"></i>
+            <div>
+                <h6 class="fw-bold mb-1">Quyền hạn Nhân viên (Employee Access)</h6>
+                <p class="mb-0 small text-secondary">Tài khoản nhân viên được cấp quyền <strong>Thêm sản phẩm mới</strong> và <strong>Chỉnh sửa thông số sản phẩm</strong>. Các tính năng quản lý doanh thu, mã giảm giá và tài khoản được bảo mật dành riêng cho Admin.</p>
+            </div>
         </div>
 
-        <div class="col-md-3">
-            <a asp-controller="Category" asp-action="Index" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="bg-warning-subtle text-warning p-3 rounded-3 fs-3">
-                        <i class="bi bi-folder-symlink"></i>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <a asp-controller="Admin" asp-action="Products" class="card border-0 shadow border-2 border-success rounded-4 p-5 text-decoration-none text-dark h-100 transition hover-lift">
+                    <div class="d-flex align-items-center gap-4">
+                        <div class="bg-success text-white p-4 rounded-4 fs-1">
+                            <i class="bi bi-boxes"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold text-success mb-2">Quản Lý Sản Phẩm</h4>
+                            <p class="text-muted mb-0 fs-6">Xem danh sách, Thêm mới Flycam & Chỉnh sửa thông số kỹ thuật sản phẩm</p>
+                        </div>
                     </div>
-                    <div>
-                        <h6 class="fw-bold mb-1">Quản lý Danh Mục</h6>
-                        <small class="text-muted">Phân loại sản phẩm</small>
-                    </div>
-                </div>
-            </a>
-        </div>
+                </a>
+            </div>
 
-        <div class="col-md-3">
-            <a asp-action="Orders" class="card border-0 shadow-sm rounded-4 p-4 text-decoration-none text-dark h-100 transition hover-lift">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="bg-danger-subtle text-danger p-3 rounded-3 fs-3">
-                        <i class="bi bi-cart-check"></i>
+            <div class="col-md-6">
+                <a asp-controller="Admin" asp-action="CreateProduct" class="card border-0 shadow rounded-4 p-5 text-decoration-none text-dark h-100 transition hover-lift bg-light">
+                    <div class="d-flex align-items-center gap-4">
+                        <div class="bg-primary text-white p-4 rounded-4 fs-1">
+                            <i class="bi bi-plus-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold text-primary mb-2">+ Thêm Sản Phẩm Mới</h4>
+                            <p class="text-muted mb-0 fs-6">Thêm mới Flycam vào cửa hàng, chọn ảnh local từ máy hoặc URL</p>
+                        </div>
                     </div>
-                    <div>
-                        <h6 class="fw-bold mb-1">Quản lý Đơn Hàng</h6>
-                        <small class="text-muted">Theo dõi trạng thái đơn</small>
-                    </div>
-                </div>
-            </a>
+                </a>
+            </div>
         </div>
-    </div>
-</div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Data passed from controller
+        const monthlyRevenue = @Html.Raw(Json.Serialize(ViewBag.MonthlyRevenueData));
+        const topProductNames = @Html.Raw(Json.Serialize(ViewBag.TopProductNames));
+        const topProductQuantities = @Html.Raw(Json.Serialize(ViewBag.TopProductQuantities));
+
+        // 1. Monthly Revenue Chart (Bar)
+        const ctxRev = document.getElementById('monthlyRevenueChart').getContext('2d');
+        new Chart(ctxRev, {
+            type: 'bar',
+            data: {
+                labels: ['Th1', 'Th2', 'Th3', 'Th4', 'Th5', 'Th6', 'Th7', 'Th8', 'Th9', 'Th10', 'Th11', 'Th12'],
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: monthlyRevenue,
+                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1.5,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString('vi-VN') + ' đ';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 2. Top Selling Products Chart (Doughnut)
+        const ctxProd = document.getElementById('topProductsChart').getContext('2d');
+        if (topProductNames && topProductNames.length > 0) {
+            new Chart(ctxProd, {
+                type: 'doughnut',
+                data: {
+                    labels: topProductNames.map(name => name.length > 18 ? name.substring(0, 18) + '...' : name),
+                    datasets: [{
+                        data: topProductQuantities,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.8)',
+                            'rgba(75, 192, 192, 0.8)',
+                            'rgba(255, 206, 86, 0.8)',
+                            'rgba(153, 102, 255, 0.8)',
+                            'rgba(255, 159, 64, 0.8)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                    }
+                }
+            });
+        } else {
+            // Draw empty state on topProductsChart canvas
+            ctxProd.font = "14px 'Plus Jakarta Sans'";
+            ctxProd.fillStyle = "#888";
+            ctxProd.textAlign = "center";
+            ctxProd.fillText("Chưa có dữ liệu bán hàng", ctxProd.canvas.width / 2, ctxProd.canvas.height / 2);
+        }
+    </script>
+}

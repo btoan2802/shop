@@ -1,0 +1,141 @@
+@{
+    ViewData["Title"] = "Liên hệ với chúng tôi - FlycamStore";
+    var successMsg = TempData["SuccessMessage"] as string;
+    var errorMsg = TempData["ErrorMessage"] as string;
+}
+
+<div class="container py-5">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+        <div class="row g-0">
+            <!-- Contact Form Column -->
+            <div class="col-lg-7 p-5">
+                <h3 class="fw-bold text-dark mb-1"><i class="bi bi-chat-left-dots text-primary me-2"></i> Gửi Tin Nhắn Cho Chúng Tôi</h3>
+                <p class="text-muted small mb-4">Chúng tôi luôn sẵn sàng lắng nghe và trả lời mọi thắc mắc của bạn.</p>
+
+                <form asp-action="ContactSubmit" method="post" id="contactForm">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary">Họ và tên *</label>
+                        <input type="text" name="name" class="form-control rounded-3" placeholder="Nhập họ và tên của bạn" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary">Địa chỉ Email *</label>
+                        <input type="email" name="email" class="form-control rounded-3" placeholder="username@domain.com" required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold small text-secondary">Nội dung tin nhắn *</label>
+                        <textarea name="message" rows="4" class="form-control rounded-3" placeholder="Nhập câu hỏi hoặc nội dung yêu cầu sửa chữa..." required></textarea>
+                    </div>
+
+                    <!-- Mock Google reCAPTCHA v2 -->
+                    <div class="captcha-container mb-4 p-3 border rounded-3 bg-light d-inline-flex align-items-center gap-3" style="width: 300px;">
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="checkbox" id="recaptchaCheck" class="form-check-input" style="width: 24px; height: 24px; cursor: pointer;" onclick="toggleCaptcha()" />
+                            <label for="recaptchaCheck" class="form-check-label small fw-semibold text-secondary" style="cursor: pointer; user-select: none;">Tôi không phải là người máy</label>
+                        </div>
+                        <div class="ms-auto text-center">
+                            <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png" width="30" alt="reCAPTCHA">
+                            <div class="text-muted" style="font-size: 8px;">Bảo mật - Điều khoản</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn btn-primary rounded-pill w-100 py-2 fw-bold text-uppercase d-flex align-items-center justify-content-center gap-2" disabled>
+                        <i class="bi bi-send-fill"></i> Gửi tin nhắn liên hệ
+                    </button>
+                </form>
+            </div>
+
+            <!-- Contact Info Sidebar Column -->
+            <div class="col-lg-5 bg-dark text-white p-5 d-flex flex-column justify-content-between">
+                <div>
+                    <h4 class="fw-bold text-warning mb-3">Thông Tin Liên Hệ</h4>
+                    <p class="text-light-50 small mb-4">Mọi chi tiết xin vui lòng liên hệ qua các kênh chính thức sau của FlycamStore.</p>
+
+                    <div class="d-flex flex-column gap-3">
+                        <a href="https://www.google.com/maps/search/?api=1&query=FPT+IS+TPHCM" target="_blank" class="text-white text-decoration-none d-flex align-items-center gap-3">
+                            <div class="bg-secondary bg-opacity-25 p-2 rounded-circle"><i class="bi bi-geo-alt-fill text-danger fs-5"></i></div>
+                            <div>
+                                <span class="d-block small text-light-50">Địa chỉ cửa hàng</span>
+                                <strong class="small">FPT IS - TPHCM</strong>
+                            </div>
+                        </a>
+                        <a href="tel:0909999999" class="text-white text-decoration-none d-flex align-items-center gap-3">
+                            <div class="bg-secondary bg-opacity-25 p-2 rounded-circle"><i class="bi bi-telephone-fill text-success fs-5"></i></div>
+                            <div>
+                                <span class="d-block small text-light-50">Hotline hỗ trợ</span>
+                                <strong class="small">0909 999 999</strong>
+                            </div>
+                        </a>
+                        <a href="mailto:btoandevelop@gmail.com" class="text-white text-decoration-none d-flex align-items-center gap-3">
+                            <div class="bg-secondary bg-opacity-25 p-2 rounded-circle"><i class="bi bi-envelope-fill text-warning fs-5"></i></div>
+                            <div>
+                                <span class="d-block small text-light-50">Email kỹ thuật</span>
+                                <strong class="small">btoandevelop@gmail.com</strong>
+                            </div>
+                        </a>
+                        <div class="text-white d-flex align-items-center gap-3">
+                            <div class="bg-secondary bg-opacity-25 p-2 rounded-circle"><i class="bi bi-clock-fill text-info fs-5"></i></div>
+                            <div>
+                                <span class="d-block small text-light-50">Giờ hoạt động</span>
+                                <strong class="small">08:00 - 21:00 hàng ngày</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 border-top border-secondary pt-3">
+                    <h6 class="text-warning small fw-bold mb-2">Developed by Nguyễn Bảo Toàn</h6>
+                    <div class="d-flex gap-3">
+                        <a href="https://github.com/btoan2802" target="_blank" class="text-secondary"><i class="bi bi-github fs-5 text-white"></i></a>
+                        <a href="https://fb.com/toanhotface" target="_blank" class="text-secondary"><i class="bi bi-facebook fs-5 text-primary"></i></a>
+                        <a href="https://instagram.com/btoan2802" target="_blank" class="text-secondary"><i class="bi bi-instagram fs-5 text-danger"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleCaptcha() {
+            var check = document.getElementById("recaptchaCheck");
+            var btn = document.getElementById("submitBtn");
+            btn.disabled = !check.checked;
+        }
+
+        // Show SweetAlert alerts based on success/error messages
+        @if (!string.IsNullOrEmpty(successMsg))
+        {
+            <text>
+            Swal.fire({
+                title: 'Thành công!',
+                text: '@successMsg',
+                icon: 'success',
+                confirmButtonText: 'Đóng',
+                customClass: {
+                    confirmButton: 'btn btn-primary rounded-pill px-4'
+                },
+                buttonsStyling: false
+            });
+            </text>
+        }
+        @if (!string.IsNullOrEmpty(errorMsg))
+        {
+            <text>
+            Swal.fire({
+                title: 'Thất bại!',
+                text: '@errorMsg',
+                icon: 'error',
+                confirmButtonText: 'Đóng',
+                customClass: {
+                    confirmButton: 'btn btn-primary rounded-pill px-4'
+                },
+                buttonsStyling: false
+            });
+            </text>
+        }
+    </script>
+}

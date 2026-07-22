@@ -2,27 +2,31 @@
 
 @{
     ViewData["Title"] = "Quản lý Sản phẩm - Admin";
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int totalItems = ViewBag.TotalItems ?? (Model?.Count ?? 0);
 }
 
 <div class="container py-4">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-4">
         <div>
-            <h2 class="fw-bold mb-1"><i class="bi bi-boxes text-success me-2"></i> Quản Lý Sản Phẩm</h2>
-            <p class="text-muted mb-0">Quản lý danh sách flycam, chỉnh sửa thông tin & cập nhật giá</p>
+            <h2 class="fw-bold mb-1"><i class="bi bi-box-seam-fill text-primary me-2"></i> Quản Lý Sản Phẩm (Products)</h2>
+            <p class="text-muted mb-0">Danh sách tất cả flycam & phụ kiện kinh doanh (Tổng số: <strong>@totalItems</strong> sản phẩm)</p>
         </div>
-
-        <a asp-action="CreateProduct" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm">
-            <i class="bi bi-plus-lg me-1"></i> Thêm Sản Phẩm Mới
-        </a>
+        <div>
+            <a asp-action="CreateProduct" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm">
+                <i class="bi bi-plus-lg me-1"></i> Thêm Sản Phẩm Mới
+            </a>
+        </div>
     </div>
 
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
         <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-dark">
+            <table class="table align-middle mb-0">
+                <thead class="bg-dark text-white">
                     <tr>
                         <th scope="col" class="ps-4">ID</th>
-                        <th scope="col">Hình Ảnh</th>
+                        <th scope="col" width="90">Hình Ảnh</th>
                         <th scope="col">Tên Sản Phẩm</th>
                         <th scope="col">Giá Bán</th>
                         <th scope="col">Danh Mục</th>
@@ -34,25 +38,40 @@
                     {
                         @foreach (var item in Model)
                         {
+                            string displayImg = string.IsNullOrWhiteSpace(item.ImageUrl) ? "/images/products/flycam1.png" : item.ImageUrl;
+
                             <tr>
                                 <td class="ps-4 font-bold text-muted">#@item.Id</td>
-                                <td width="100">
-                                    @* <img src="@item.ImageUrl" alt="@item.Name" class="rounded-3 border p-1" style="width: 70px; height: 70px; object-fit: contain;" /> *@
-                                    <img src="/images/products/flycam1.png" alt="@item.Name" class="rounded-3 border p-1" style="width: 70px; height: 70px; object-fit: contain;" />
+                                <td>
+                                    <img src="@displayImg" onerror="this.src='/images/products/flycam1.png'" alt="@item.Name" class="rounded-3 border p-1" style="width: 65px; height: 65px; object-fit: contain;" />
                                 </td>
                                 <td>
                                     <h6 class="fw-bold mb-1 text-dark">@item.Name</h6>
-                                    @if (item.IsFeatured)
-                                    {
-                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill">Sản phẩm HOT</span>
-                                    }
+                                    <div class="d-flex gap-2">
+                                        @if (item.IsFeatured)
+                                        {
+                                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle">HOT</span>
+                                        }
+                                        @if (item.IsInStock)
+                                        {
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle">Còn hàng</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary-subtle text-secondary border">Hết hàng</span>
+                                        }
+                                    </div>
                                 </td>
                                 <td class="fw-bold text-danger">
                                     @item.Price.ToString("N0") VNĐ
+                                    @if (item.OldPrice > item.Price)
+                                    {
+                                        <div class="text-muted small text-decoration-line-through fw-normal">@item.OldPrice.ToString("N0") VNĐ</div>
+                                    }
                                 </td>
                                 <td>
-                                    <span class="badge bg-secondary-subtle text-secondary border rounded-pill">
-                                        @(item.Category?.Name ?? "Chưa phân loại")
+                                    <span class="badge bg-light text-dark border">
+                                        @(item.Category != null ? item.Category.Name : "Chưa phân loại")
                                     </span>
                                 </td>
                                 <td class="text-center">
@@ -60,9 +79,12 @@
                                         <a asp-action="EditProduct" asp-route-id="@item.Id" class="btn btn-outline-warning fw-semibold">
                                             <i class="bi bi-pencil me-1"></i> Sửa
                                         </a>
-                                        <a asp-action="DeleteProduct" asp-route-id="@item.Id" class="btn btn-outline-danger fw-semibold" onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">
-                                            <i class="bi bi-trash me-1"></i> Xóa
-                                        </a>
+                                        @if (Context.Session.GetInt32("RoleId") == 1)
+                                        {
+                                            <button type="button" onclick="confirmDeleteProduct(@item.Id)" class="btn btn-outline-danger fw-semibold">
+                                                <i class="bi bi-trash me-1"></i> Xóa
+                                            </button>
+                                        }
                                     </div>
                                 </td>
                             </tr>
@@ -78,4 +100,54 @@
             </table>
         </div>
     </div>
-</div>
+
+    <!-- Pagination controls (10 items per page) -->
+    @if (totalPages > 1)
+    {
+        <nav aria-label="Product pagination" class="d-flex justify-content-center mt-4">
+            <ul class="pagination pagination-md">
+                <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                    <a class="page-page-link page-link" asp-action="Products" asp-route-page="@(currentPage - 1)">Trang trước</a>
+                </li>
+
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    <li class="page-item @(i == currentPage ? "active" : "")">
+                        <a class="page-link" asp-action="Products" asp-route-page="@i">@i</a>
+                    </li>
+                }
+
+                <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                    <a class="page-link" asp-action="Products" asp-route-page="@(currentPage + 1)">Trang sau</a>
+                </li>
+            </ul>
+        </nav>
+    }
+</div>
+
+<form id="postActionForm" method="post" style="display:none;">
+    @Html.AntiForgeryToken()
+</form>
+
+@section Scripts {
+    <script>
+        function confirmDeleteProduct(productId) {
+            Swal.fire({
+                title: 'Xác nhận xóa sản phẩm?',
+                text: "Sản phẩm và mọi dữ liệu liên quan sẽ bị xóa vĩnh viễn khỏi cửa hàng!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Đồng ý xóa',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    var form = document.getElementById('postActionForm');
+                    form.action = '/Admin/DeleteProduct/' + productId;
+                    form.submit();
+                }
+            });
+        }
+    </script>
+}

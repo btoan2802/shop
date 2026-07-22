@@ -7,6 +7,8 @@
     var totalAmount = TempData["TotalAmount"]?.ToString() ?? "0";
     var paymentMethod = TempData["PaymentMethod"]?.ToString() ?? "Balance";
     var paymentStatus = TempData["PaymentStatus"]?.ToString() ?? "Thành công";
+    var shippingFee = TempData["ShippingFee"]?.ToString() ?? "0";
+    var discountAmount = TempData["DiscountAmount"]?.ToString() ?? "0";
 }
 
 <div class="container py-5 max-w-800px" style="max-width: 800px;">
@@ -32,6 +34,14 @@
                 <div class="col-md-6">
                     <span class="text-muted small d-block">Người nhận:</span>
                     <strong class="text-dark">@customerName (@phone)</strong>
+                </div>
+                <div class="col-md-6">
+                    <span class="text-muted small d-block">Phí vận chuyển:</span>
+                    <strong class="text-dark">@shippingFee VNĐ</strong>
+                </div>
+                <div class="col-md-6">
+                    <span class="text-muted small d-block">Giảm giá voucher:</span>
+                    <strong class="text-danger">- @discountAmount VNĐ</strong>
                 </div>
                 <div class="col-md-6">
                     <span class="text-muted small d-block">Tổng tiền thanh toán:</span>

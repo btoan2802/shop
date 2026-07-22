@@ -1,0 +1,32 @@
+@model Web.Models.Category
+
+@{
+    ViewData["Title"] = "Thêm danh mục mới - Admin";
+}
+
+<div class="container py-4 max-w-600px" style="max-width: 600px;">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h3 class="fw-bold mb-0"><i class="bi bi-plus-circle-fill text-success me-2"></i> Thêm Danh Mục Mới</h3>
+        <a asp-action="Categories" class="btn btn-outline-secondary rounded-pill px-3">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại
+        </a>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger rounded-3 mb-3">@ViewBag.Error</div>
+    }
+
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+        <form asp-action="CreateCategory" method="post">
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Tên danh mục</label>
+                <input asp-for="Name" class="form-control form-control-lg fs-6" placeholder="Ví dụ: Flycam Mini, Phụ Kiện..." required />
+            </div>
+
+            <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill fw-bold py-3 shadow">
+                <i class="bi bi-check-circle me-1"></i> XÁC NHẬN THÊM DANH MỤC
+            </button>
+        </form>
+    </div>
+</div>

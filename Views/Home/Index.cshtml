@@ -170,8 +170,8 @@
 
                             <div class="product-img-wrapper">
                                 <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id">
-                                    @* <img src="@item.ImageUrl" alt="@item.Name" /> *@
-                                    <img src="/images/products/flycam1.png" alt="@item.Name" />
+                                    @{ string displayImg = string.IsNullOrWhiteSpace(item.ImageUrl) ? "/images/products/flycam1.png" : item.ImageUrl; }
+                                    <img src="@displayImg" onerror="this.src='/images/products/flycam1.png'" alt="@item.Name" />
                                 </a>
                             </div>
 
@@ -231,6 +231,13 @@
                     <p class="text-muted mt-2">Chưa có sản phẩm nào trong danh mục này.</p>
                 </div>
             }
+        </div>
+
+        <!-- View All Products CTA -->
+        <div class="text-center mt-5">
+            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary btn-lg rounded-pill px-5 fw-bold shadow-sm">
+                <i class="bi bi-grid-fill me-2"></i> Xem Tất Cả Sản Phẩm Flycam
+            </a>
         </div>
     </section>
 </div>

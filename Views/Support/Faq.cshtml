@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Câu hỏi thường gặp FAQ - FlycamStore";
+}
+
+<div class="container py-5">
+    <div class="card border-0 shadow-sm rounded-4 p-5 bg-white">
+        <h2 class="fw-bold mb-1 text-primary"><i class="bi bi-question-circle-fill me-2"></i> Câu Hỏi Thường Gặp (FAQ)</h2>
+        <p class="text-muted small mb-4">Các thắc mắc phổ biến của khách hàng khi chọn mua và sử dụng Flycam</p>
+        <hr class="my-4">
+
+        <div class="accordion accordion-flush" id="faqAccordion">
+            <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h2 class="accordion-header" id="faq-h1">
+                    <button class="accordion-button collapsed py-3 fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c1" aria-expanded="false" aria-controls="faq-c1">
+                        Sản phẩm tại FlycamStore có phải hàng chính hãng DJI không?
+                    </button>
+                </h2>
+                <div id="faq-c1" class="accordion-collapse collapse" aria-labelledby="faq-h1" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body text-secondary small">
+                        Đúng vậy. Tất cả các sản phẩm Flycam, pin, linh phụ kiện bán ra tại FlycamStore đều là hàng chính hãng 100% nhập khẩu nguyên seal từ DJI, Autel Robotics, Hubsan, được hưởng bảo hành chính thức toàn cầu.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h2 class="accordion-header" id="faq-h2">
+                    <button class="accordion-button collapsed py-3 fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c2" aria-expanded="false" aria-controls="faq-c2">
+                        Tôi mua Flycam từ xa thì vận chuyển mất bao lâu? Có được kiểm tra hàng không?
+                    </button>
+                </h2>
+                <div id="faq-c2" class="accordion-collapse collapse" aria-labelledby="faq-h2" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body text-secondary small">
+                        Đơn hàng của bạn sẽ được chuyển phát nhanh bảo hiểm toàn phần. Thời gian nhận hàng từ 1-2 ngày đối với trung tâm tỉnh/thành phố và 2-3 ngày đối với các vùng huyện xã. Trước khi nhận hàng và thanh toán, bạn hoàn toàn có quyền đồng kiểm ngoại quan hộp niêm phong cùng nhân viên giao hàng.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h2 class="accordion-header" id="faq-h3">
+                    <button class="accordion-button collapsed py-3 fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c3" aria-expanded="false" aria-controls="faq-c3">
+                        Thế nào là lỗi phần cứng được áp dụng bảo hành 1 đổi 1?
+                    </button>
+                </h2>
+                <div id="faq-c3" class="accordion-collapse collapse" aria-labelledby="faq-h3" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body text-secondary small">
+                        Lỗi phần cứng được áp dụng chính sách 1 đổi 1 bao gồm các lỗi do lỗi chế tạo từ nhà máy như: hỏng cảm biến định vị dù không va chạm, camera bị sọc nhiễu cảm biến hình ảnh, lỗi không nhận pin, lỗi mạch điều khiển động cơ không hoạt động khi vừa bóc hộp kích hoạt.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

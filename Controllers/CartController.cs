@@ -7,18 +7,11 @@ namespace Web.Controllers
 {
     public class CartController : Controller
     {
-        private AppDbContext CreateContext()
+        private readonly AppDbContext _context;
+
+        public CartController(AppDbContext context)
         {
-            var connectionString = Environment.GetEnvironmentVariable("DefaultConnection");
-            if (string.IsNullOrEmpty(connectionString))
-            {
-                connectionString = "Server=(localdb)\\mssqllocaldb;Database=FlycamStoreDB;Trusted_Connection=True;MultipleActiveResultSets=true";
-            }
-
-            var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
-            optionsBuilder.UseSqlServer(connectionString);
-
-            return new AppDbContext(optionsBuilder.Options);
+            _context = context;
         }
 
         private int? GetCurrentUserId()
@@ -73,6 +66,8 @@ namespace Web.Controllers
             return View(cart);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Add(int id)
         {
             var userId = GetCurrentUserId();
@@ -80,19 +75,22 @@ namespace Web.Controllers
 
             if (!userId.HasValue)
             {
+                string? referer = Request.Headers["Referer"];
+                string returnUrl = !string.IsNullOrEmpty(referer) ? referer : Url.Action("Index", "Home")!;
                 if (isAjax)
                 {
-                    return Json(new { success = false, requireLogin = true, redirectUrl = Url.Action("Login", "Account") });
+                    return Json(new { success = false, requireLogin = true, redirectUrl = Url.Action("Login", "Account", new { returnUrl = returnUrl }) });
                 }
-                return RedirectToAction("Login", "Account");
+                return RedirectToAction("Login", "Account", new { returnUrl = returnUrl });
             }
 
-            using var context = CreateContext();
+            var context = _context;
             var product = context.Products.FirstOrDefault(x => x.Id == id);
 
-            if (product == null)
+            if (product == null || !product.IsInStock || product.StockQuantity <= 0)
             {
-                if (isAjax) return Json(new { success = false, message = "Sản phẩm không tồn tại" });
+                string msg = product == null ? "Sản phẩm không tồn tại" : "Sản phẩm đã hết hàng";
+                if (isAjax) return Json(new { success = false, message = msg });
                 return NotFound();
             }
 
@@ -112,6 +110,12 @@ namespace Web.Controllers
             }
             else
             {
+                if (item.Quantity + 1 > product.StockQuantity)
+                {
+                    if (isAjax) return Json(new { success = false, message = $"Không thể mua thêm. Chỉ còn {product.StockQuantity} sản phẩm trong kho." });
+                    TempData["ErrorMessage"] = $"Không thể mua thêm. Chỉ còn {product.StockQuantity} sản phẩm trong kho.";
+                    return RedirectToAction("Index");
+                }
                 item.Quantity++;
             }
 
@@ -125,6 +129,8 @@ namespace Web.Controllers
             return RedirectToAction("Index");
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult UpdateQuantity(int id, int change)
         {
             var userId = GetCurrentUserId();
@@ -135,6 +141,13 @@ namespace Web.Controllers
 
             if (item != null)
             {
+                var product = _context.Products.AsNoTracking().FirstOrDefault(x => x.Id == id);
+                if (product != null && change > 0 && item.Quantity + change > product.StockQuantity)
+                {
+                    TempData["ErrorMessage"] = $"Không thể tăng số lượng. Chỉ còn {product.StockQuantity} sản phẩm trong kho.";
+                    return RedirectToAction("Index");
+                }
+
                 item.Quantity += change;
                 if (item.Quantity <= 0)
                 {
@@ -146,6 +159,8 @@ namespace Web.Controllers
             return RedirectToAction("Index");
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Remove(int id)
         {
             var userId = GetCurrentUserId();

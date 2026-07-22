@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 @using Microsoft.AspNetCore.Http
 
 <html lang="vi">
@@ -6,6 +6,40 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - FlycamStore | Thế Giới Flycam Chính Hãng</title>
+    <meta name="description" content="FlycamStore chuyên cung cấp máy bay không người lái DJI, Autel, Hubsan chính hãng Việt Nam. Bảo hành 1 đổi 1 trong 30 ngày, miễn phí vận chuyển." />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@ViewData["Title"] - FlycamStore | Thế Giới Flycam Chính Hãng" />
+    <meta property="og:description" content="Đại lý phân phối Flycam DJI chính hãng số 1 Việt Nam. Hỗ trợ trả góp, sửa chữa, bảo dưỡng chuyên nghiệp." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1527977966376-1c8408f9f108?auto=format&fit=crop&w=600&q=80" />
+    <meta property="og:url" content="https://flycamstore.vn" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@ViewData["Title"] - FlycamStore" />
+    <meta name="twitter:description" content="Đại lý phân phối Flycam DJI chính hãng số 1 Việt Nam. Hỗ trợ trả góp, sửa chữa, bảo dưỡng chuyên nghiệp." />
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1527977966376-1c8408f9f108?auto=format&fit=crop&w=600&q=80" />
+
+    <!-- Schema.org Organization Metadata -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "Organization",
+      "name": "FlycamStore",
+      "url": "https://flycamstore.vn",
+      "logo": "https://flycamstore.vn/favicon.ico",
+      "contactPoint": {
+        "@@type": "ContactPoint",
+        "telephone": "+84-909-999-999",
+        "contactType": "customer service"
+      },
+      "sameAs": [
+        "https://github.com/btoan2802",
+        "https://fb.com/toanhotface"
+      ]
+    }
+    </script>
     
     <!-- Google Fonts & Bootstrap Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,12 +47,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
 
     <!-- Custom Store Stylesheet -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Web.styles.css" asp-append-version="true" />
 </head>
 <body>
+    <div id="csrf-token-container" style="display:none;">
+        @Html.AntiForgeryToken()
+    </div>
     <!-- Top Announcement Bar -->
     <div class="top-announcement-bar">
         <div class="container d-flex justify-content-between align-items-center">
@@ -31,7 +69,7 @@
     </div>
 
     <!-- Main Navigation Header -->
-    <header class="sticky-top">
+    <header class="sticky-top" style="z-index: 1050;">
         <nav class="navbar navbar-expand-lg navbar-dark main-navbar">
             <div class="container">
                 <!-- Brand Logo -->
@@ -50,32 +88,24 @@
                     <!-- Nav Items -->
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Home" asp-action="Index">
-                                <i class="bi bi-house-door me-1"></i> Trang chủ
-                            </a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Trang chủ</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Product" asp-action="Index">
-                                <i class="bi bi-grid-fill me-1"></i> Sản phẩm
-                            </a>
+                            <a class="nav-link" asp-controller="Product" asp-action="Index">Sản phẩm</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#categories-section">
-                                <i class="bi bi-collection-fill me-1"></i> Danh mục
-                            </a>
+                            <a class="nav-link" href="#categories-section">Danh mục</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#contact-footer">
-                                <i class="bi bi-headset me-1"></i> Liên hệ
-                            </a>
+                            <a class="nav-link" href="#contact-footer">Liên hệ</a>
                         </li>
                     </ul>
 
                     <!-- Search Form -->
-                    <form asp-controller="Home" asp-action="Index" method="get" class="d-flex me-lg-3 my-2 my-lg-0 flex-grow-1 max-w-300px" style="max-width: 300px;">
-                        <div class="input-group search-input-group">
-                            <input type="text" name="keyword" class="form-control form-control-sm" placeholder="Tìm flycam, phụ kiện..." />
-                            <button class="btn btn-search" type="submit">
+                    <form asp-controller="Home" asp-action="Index" method="get" class="d-flex me-lg-3 my-2 my-lg-0 flex-grow-1" style="max-width: 240px; transition: max-width 0.3s ease;">
+                        <div class="search-input-wrapper">
+                            <input type="text" name="keyword" class="search-input" placeholder="Tìm kiếm flycam..." />
+                            <button type="submit" class="search-submit-btn">
                                 <i class="bi bi-search"></i>
                             </button>
                         </div>
@@ -84,13 +114,12 @@
                     <!-- Cart & User Action Buttons -->
                     <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
                         <!-- Cart Button -->
-                        <a id="cartButton" asp-controller="Cart" asp-action="Index" class="btn cart-btn-nav d-inline-flex align-items-center">
-                            <i class="bi bi-cart3 fs-5 me-1"></i>
-                            <span>Giỏ hàng</span>
+                        <a id="cartButton" asp-controller="Cart" asp-action="Index" class="cart-icon-btn" title="Giỏ hàng">
+                            <i class="bi bi-bag"></i>
                             @{
                                 var cartCount = Context.Session.GetInt32("CartCount") ?? 0;
                             }
-                            <span id="cartCount" class="badge-count">@cartCount</span>
+                            <span id="cartCount" class="cart-badge">@cartCount</span>
                         </a>
 
                         @{
@@ -102,15 +131,19 @@
                         @if (!string.IsNullOrEmpty(userName))
                         {
                             <!-- Balance Pill -->
-                            <div class="balance-pill d-none d-sm-inline-flex">
+                            <div class="balance-pill-premium d-none d-sm-inline-flex" title="Số dư tài khoản">
                                 <i class="bi bi-wallet2"></i>
-                                <span>@balance VNĐ</span>
+                                <span class="balance-amount">@balance</span>
+                                <span class="balance-currency">VNĐ</span>
                             </div>
 
                             <!-- User Dropdown Menu -->
                             <div class="dropdown">
-                                <button class="btn btn-outline-light rounded-pill dropdown-toggle px-3 py-1 font-semibold" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="bi bi-person-circle me-1"></i> @userName
+                                <button class="btn user-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="user-avatar-placeholder">
+                                        <i class="bi bi-person"></i>
+                                    </span>
+                                    <span class="user-name-text">@userName</span>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-3 mt-2">
                                     <li>
@@ -118,12 +151,22 @@
                                             <i class="bi bi-person-vcard me-2 text-primary"></i> Trang cá nhân
                                         </a>
                                     </li>
-                                    @if (roleId == 1)
+                                    <li>
+                                        <a class="dropdown-item py-2" asp-controller="Profile" asp-action="Orders">
+                                            <i class="bi bi-bag-check me-2 text-success"></i> Đơn hàng đã mua
+                                        </a>
+                                    </li>
+                                    @if (roleId == 1 || roleId == 2)
                                     {
                                         <li>
                                             <a class="dropdown-item py-2" asp-controller="Admin" asp-action="Index">
-                                                <i class="bi bi-speedometer2 me-2 text-warning"></i> Quản trị hệ thống
+                                                <i class="bi bi-speedometer2 me-2 text-warning"></i> Trang quản lý hệ thống
                                             </a>
+                                        <li>
+                                            <a class="dropdown-item py-2" asp-controller="Chat" asp-action="AdminChats">
+                                                <i class="bi bi-chat-dots me-2 text-info"></i> Chat tư vấn khách hàng
+                                            </a>
+                                        </li>
                                         </li>
                                     }
                                     <li><hr class="dropdown-divider"></li>
@@ -137,8 +180,8 @@
                         }
                         else
                         {
-                            <a asp-controller="Account" asp-action="Login" class="btn btn-primary rounded-pill px-4 font-semibold shadow-sm">
-                                <i class="bi bi-person-fill me-1"></i> Đăng nhập
+                            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)" class="btn btn-login-navbar">
+                                <i class="bi bi-person-fill"></i> Đăng nhập
                             </a>
                         }
                     </div>
@@ -159,20 +202,22 @@
         <div class="container">
             <div class="row g-4">
                 <div class="col-lg-4 col-md-6">
-                    <div class="footer-brand d-flex align-items-center gap-2">
+                    <div class="footer-brand d-flex align-items-center gap-2 mb-3">
                         <span class="brand-logo-icon">
                             <i class="bi bi-send-fill"></i>
                         </span>
                         <span>Flycam<span style="color: #38bdf8;">Store</span></span>
                     </div>
-                    <p class="text-secondary small mb-3">
+                    <p class="text-secondary small mb-4">
                         Thương hiệu cung cấp giải pháp flycam, thiết bị ghi hình trên không hàng đầu Việt Nam. Đại lý ủy quyền chính hãng DJI, Autel, Hubsan với chính sách bảo hành uy tín 12 tháng.
                     </p>
-                    <div class="d-flex gap-3 text-light fs-5">
-                        <a href="#" class="text-secondary"><i class="bi bi-facebook"></i></a>
-                        <a href="#" class="text-secondary"><i class="bi bi-youtube"></i></a>
-                        <a href="#" class="text-secondary"><i class="bi bi-tiktok"></i></a>
-                        <a href="#" class="text-secondary"><i class="bi bi-instagram"></i></a>
+                    <div class="d-flex gap-3 text-light fs-5 mb-4">
+                        <a href="https://fb.com/toanhotface" target="_blank" class="text-secondary transition-social hover-facebook" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com/btoan2802" target="_blank" class="text-secondary transition-social hover-instagram" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://github.com/btoan2802" target="_blank" class="text-secondary transition-social hover-github" title="GitHub"><i class="bi bi-github"></i></a>
+                        <span class="text-secondary disabled-social cursor-help" data-bs-toggle="tooltip" data-bs-title="Đang cập nhật" title="LinkedIn"><i class="bi bi-linkedin"></i></span>
+                        <span class="text-secondary disabled-social cursor-help" data-bs-toggle="tooltip" data-bs-title="Đang cập nhật" title="YouTube"><i class="bi bi-youtube"></i></span>
+                        <span class="text-secondary disabled-social cursor-help" data-bs-toggle="tooltip" data-bs-title="Đang cập nhật" title="TikTok"><i class="bi bi-tiktok"></i></span>
                     </div>
                 </div>
 
@@ -180,43 +225,72 @@
                     <h6 class="footer-heading">Liên kết nhanh</h6>
                     <ul class="footer-links">
                         <li><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
-                        <li><a asp-controller="Product" asp-action="Index">Sản phẩm nổi bật</a></li>
-                        <li><a href="#categories-section">Danh mục flycam</a></li>
-                        <li><a href="#">Tin tức & Đánh giá</a></li>
+                        <li><a href="/#featured-products">Sản phẩm nổi bật</a></li>
+                        <li><a href="/#categories-section">Danh mục flycam</a></li>
+                        <li><a asp-controller="Support" asp-action="Blog">Tin tức & Đánh giá</a></li>
+                        <li><a asp-controller="Support" asp-action="Sitemap">Sitemap</a></li>
                     </ul>
                 </div>
 
                 <div class="col-lg-3 col-md-6">
                     <h6 class="footer-heading">Hỗ trợ khách hàng</h6>
                     <ul class="footer-links">
-                        <li><a href="#">Hướng dẫn mua hàng từ xa</a></li>
-                        <li><a href="#">Chính sách bảo hành 1 đổi 1</a></li>
-                        <li><a href="#">Trung tâm sửa chữa Flycam</a></li>
-                        <li><a href="#">Điều khoản sử dụng & bảo mật</a></li>
+                        <li><a asp-controller="Support" asp-action="Instruction">Hướng dẫn mua hàng từ xa</a></li>
+                        <li><a asp-controller="Support" asp-action="Warranty">Chính sách bảo hành 1 đổi 1</a></li>
+                        <li><a asp-controller="Support" asp-action="Repair">Trung tâm sửa chữa Flycam</a></li>
+                        <li><a asp-controller="Support" asp-action="ReturnPolicy">Chính sách đổi trả hàng</a></li>
+                        <li><a asp-controller="Support" asp-action="Terms">Điều khoản sử dụng</a></li>
+                        <li><a asp-controller="Support" asp-action="Privacy">Chính sách bảo mật</a></li>
+                        <li><a asp-controller="Support" asp-action="Faq">Câu hỏi thường gặp FAQ</a></li>
+                        <li><a asp-controller="Support" asp-action="Contact">Liên hệ hỗ trợ</a></li>
                     </ul>
                 </div>
 
                 <div class="col-lg-3 col-md-6">
                     <h6 class="footer-heading">Thông tin liên hệ</h6>
-                    <ul class="footer-links">
-                        <li><i class="bi bi-geo-alt-fill text-primary me-2"></i> FPT IS - TPHCM</li>
-                        <li><i class="bi bi-telephone-fill text-success me-2"></i> Hotline: 0909 999 999</li>
-                        <li><i class="bi bi-envelope-fill text-warning me-2"></i> Email: support@flycamstore.vn</li>
-                        <li><i class="bi bi-clock-fill text-info me-2"></i> Giờ làm việc: 08:00 - 21:00 hàng ngày</li>
+                    <ul class="footer-links mb-4">
+                        <li>
+                            <a href="https://www.google.com/maps/search/?api=1&query=FPT+IS+TPHCM" target="_blank" class="text-decoration-none text-secondary d-flex align-items-center">
+                                <i class="bi bi-geo-alt-fill text-primary me-2"></i> FPT IS - TPHCM
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:0909999999" class="text-decoration-none text-secondary d-flex align-items-center">
+                                <i class="bi bi-telephone-fill text-success me-2"></i> Hotline: 0909 999 999
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:btoandevelop@gmail.com" class="text-decoration-none text-secondary d-flex align-items-center">
+                                <i class="bi bi-envelope-fill text-warning me-2"></i> Email: btoandevelop@gmail.com
+                            </a>
+                        </li>
+                        <li>
+                            <i class="bi bi-clock-fill text-info me-2"></i> Giờ làm việc: 08:00 - 21:00 hàng ngày
+                        </li>
                     </ul>
+
+                    <!-- Newsletter Form inline -->
+                    <h6 class="footer-heading small text-uppercase">Đăng ký nhận bản tin</h6>
+                    <form id="newsletterForm" class="d-flex gap-2">
+                        <input type="email" id="newsletterEmail" class="form-control form-control-sm rounded-pill px-3 bg-dark border-secondary text-white" placeholder="Địa chỉ email của bạn" required />
+                        <button type="submit" class="btn btn-primary btn-sm rounded-pill px-3 fw-bold">Đăng ký</button>
+                    </form>
                 </div>
             </div>
 
             <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
-                <p class="mb-0 text-secondary">© 2026 FlycamStore - Tất cả quyền được bảo lưu.</p>
+                <p class="mb-0 text-secondary">© @DateTime.Now.Year FlycamStore. Developed by Nguyễn Bảo Toàn.</p>
                 <div class="d-flex gap-3 align-items-center text-secondary small mt-2 mt-md-0">
-                    <i class="bi bi-credit-card-2-front fs-4"></i>
-                    <i class="bi bi-bank fs-4"></i>
-                    <i class="bi bi-qr-code-scan fs-4"></i>
+                    <i class="bi bi-credit-card-2-front fs-4" title="Thanh toán ví tài khoản"></i>
+                    <i class="bi bi-bank fs-4" title="Chuyển khoản VietQR"></i>
+                    <i class="bi bi-qr-code-scan fs-4" title="Quét mã ngân hàng"></i>
                 </div>
             </div>
         </div>
     </footer>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Core Scripts -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
@@ -233,8 +307,14 @@
 
                 // 1. Send background AJAX request to server so item is stored in Session Cart
                 if (productId) {
+                    let tokenInput = document.querySelector('#csrf-token-container input[name="__RequestVerificationToken"]');
+                    let token = tokenInput ? tokenInput.value : '';
+                    let formData = new FormData();
+                    formData.append("__RequestVerificationToken", token);
+
                     fetch('/Cart/Add/' + productId, {
-                        method: 'GET',
+                        method: 'POST',
+                        body: formData,
                         headers: { 'X-Requested-With': 'XMLHttpRequest' }
                     })
                     .then(response => response.json())
@@ -300,7 +380,248 @@
             }
         });
     </script>
+
+    <!-- Floating Back to Top Button -->
+    <button id="backToTopBtn" class="btn btn-primary rounded-circle shadow-lg" style="position: fixed; bottom: 85px; right: 25px; width: 45px; height: 45px; display: none; z-index: 1040; transition: all 0.3s ease; border: none; background: #0284c7;">
+        <i class="bi bi-arrow-up-short fs-4"></i>
+    </button>
+
+    <!-- Floating Live Chat Widget -->
+    <!-- Bubble -->
+    <div id="liveChatBubble" class="bg-primary text-white rounded-circle shadow-lg d-flex align-items-center justify-content-center pulse-animation" style="position: fixed; bottom: 25px; right: 25px; width: 50px; height: 50px; z-index: 1040; cursor: pointer; transition: all 0.3s ease; background: #0284c7 !important;">
+        <i class="bi bi-chat-dots-fill fs-5"></i>
+    </div>
+    <!-- Chat Window -->
+    <div id="liveChatWindow" class="card border-0 shadow-lg rounded-4 overflow-hidden d-none" style="position: fixed; bottom: 90px; right: 25px; width: 320px; height: 400px; z-index: 1040; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.25);">
+        <div class="card-header text-white py-3 d-flex align-items-center justify-content-between" style="background: #0284c7;">
+            <div class="d-flex align-items-center gap-2">
+                <div class="position-relative">
+                    <img src="https://avatars.githubusercontent.com/u/256917474?s=64&v=4" class="rounded-circle border" width="30" height="30" alt="Bảo Toàn">
+                    <span class="position-absolute bottom-0 end-0 bg-success border border-white rounded-circle" style="width: 8px; height: 8px;"></span>
+                </div>
+                <div>
+                    <h6 class="mb-0 fw-bold small">Hỗ trợ viên Bảo Toàn</h6>
+                    <span class="small" style="font-size: 10px; opacity: 0.85;">Đang hoạt động</span>
+                </div>
+            </div>
+            <button type="button" class="btn-close btn-close-white" id="closeChatBtn" aria-label="Close"></button>
+        </div>
+        <div class="card-body p-3 overflow-y-auto" id="chatBody" style="font-size: 13px; height: 280px;">
+            <div class="chat-message bot mb-2 text-start">
+                <div class="d-inline-block p-2 rounded-3 bg-light text-secondary">
+                    Xin chào! Tôi có thể giúp gì cho bạn về sản phẩm hoặc sửa chữa Flycam không? 😊
+                </div>
+            </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 p-2 d-flex gap-2">
+            <input type="text" id="chatInput" class="form-control form-control-sm rounded-pill px-3" placeholder="Nhập tin nhắn..." autocomplete="off">
+            <button type="button" id="sendChatBtn" class="btn btn-primary btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background: #0284c7; border: none;">
+                <i class="bi bi-send-fill" style="font-size: 11px;"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Additional Custom Styles -->
+    <style>
+        .transition-social {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .transition-social:hover {
+            transform: translateY(-3px) scale(1.15);
+        }
+        .hover-facebook:hover { color: #1877f2 !important; }
+        .hover-instagram:hover { color: #e1306c !important; }
+        .hover-github:hover { color: #ffffff !important; }
+        .disabled-social {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .pulse-animation {
+            animation: chatPulse 2s infinite;
+        }
+        @@keyframes chatPulse {
+            0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(2, 132, 199, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+        }
+        .hover-lift {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+    </style>
+
+    <!-- Additional Interactive Scripts -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Tooltips initialization
+            const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+            const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+
+            // 2. Back to Top Button
+            const backToTopBtn = document.getElementById("backToTopBtn");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.style.display = "block";
+                } else {
+                    backToTopBtn.style.display = "none";
+                }
+            });
+            backToTopBtn.addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+
+            // 3. Newsletter Submission via AJAX
+            const newsletterForm = document.getElementById("newsletterForm");
+            if (newsletterForm) {
+                newsletterForm.addEventListener("submit", function(e) {
+                    e.preventDefault();
+                    const email = document.getElementById("newsletterEmail").value;
+                    fetch("/Support/SubscribeNewsletter?email=" + encodeURIComponent(email), {
+                        method: "POST"
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            Swal.fire({
+                                title: "Thành công!",
+                                text: data.message,
+                                icon: "success",
+                                toast: true,
+                                position: "top-end",
+                                showConfirmButton: false,
+                                timer: 3000
+                            });
+                            document.getElementById("newsletterEmail").value = "";
+                        } else {
+                            Swal.fire({
+                                title: "Lỗi!",
+                                text: data.message,
+                                icon: "error",
+                                toast: true,
+                                position: "top-end",
+                                showConfirmButton: false,
+                                timer: 3000
+                            });
+                        }
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        Swal.fire({
+                            title: "Lỗi!",
+                            text: "Đã có lỗi xảy ra khi gửi yêu cầu.",
+                            icon: "error",
+                            toast: true,
+                            position: "top-end",
+                            showConfirmButton: false,
+                            timer: 3000
+                        });
+                    });
+                });
+            }
+
+
+            // 4. Live Chat Interactions (Authenticated - backed by DB)
+            const chatBubble = document.getElementById("liveChatBubble");
+            const chatWindow = document.getElementById("liveChatWindow");
+            const closeChatBtn = document.getElementById("closeChatBtn");
+            const chatInput = document.getElementById("chatInput");
+            const sendChatBtn = document.getElementById("sendChatBtn");
+            const chatBody = document.getElementById("chatBody");
+            const isLoggedIn = Boolean(@(Context.Session.GetInt32("UserId").HasValue ? 1 : 0));
+
+            if (chatBubble && chatWindow && closeChatBtn && chatInput && sendChatBtn && chatBody) {
+                chatBubble.addEventListener("click", () => {
+                    if (!isLoggedIn) {
+                        window.location.href = "/Account/Login?returnUrl=" + encodeURIComponent(window.location.pathname);
+                        return;
+                    }
+                    chatWindow.classList.toggle("d-none");
+                    // Toggle chat window visibility
+                    if (!chatWindow.classList.contains("d-none")) {
+                        loadChatHistory();
+                    }
+                });
+
+                closeChatBtn.addEventListener("click", () => {
+                    chatWindow.classList.add("d-none");
+                    chatBubble.classList.remove("d-none");
+                    if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; }
+                });
+
+                let chatPollTimer = null;
+                let lastMsgCount = 0;
+
+                function escH(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+                function appendMsg(senderName, text, fromCustomer) {
+                    const div = document.createElement("div");
+                    div.className = fromCustomer ? "chat-message user mb-2 text-end" : "chat-message bot mb-2 text-start";
+                    const cls = fromCustomer ? "bg-primary text-white" : "bg-light text-secondary";
+                    div.innerHTML = '<div class="d-inline-block p-2 rounded-3 ' + cls + ' text-start">' + escH(text) + '</div>';
+                    chatBody.appendChild(div);
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }
+
+                async function loadChatHistory() {
+                    try {
+                        const res = await fetch("/Chat/GetMessages");
+                        if (!res.ok) return;
+                        const data = await res.json();
+                        if (data.length !== lastMsgCount) {
+                            chatBody.innerHTML = "";
+                            data.forEach(m => appendMsg(m.senderName, m.message, m.isFromCustomer));
+                            lastMsgCount = data.length;
+                        }
+                    } catch(e) {}
+                    if (!chatPollTimer) {
+                        chatPollTimer = setInterval(loadChatHistory, 3000);
+                    }
+                }
+
+                async function sendChatMessage() {
+                    const text = chatInput.value.trim();
+                    if (!text) return;
+                    chatInput.value = "";
+                    sendChatBtn.disabled = true;
+
+                    const tokenInput = document.querySelector("#csrf-token-container input[name='__RequestVerificationToken']");
+                    const token = tokenInput ? tokenInput.value : "";
+
+                    try {
+                        const res = await fetch("/Chat/SendMessage", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json", "RequestVerificationToken": token },
+                            body: JSON.stringify({ message: text })
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            await loadChatHistory();
+                        } else {
+                            appendMsg("He thong", data.message || "Loi gui tin nhan.", false);
+                        }
+                    } catch(e) {
+                        appendMsg("He thong", "Khong the ket noi. Vui long thu lai.", false);
+                    }
+                    sendChatBtn.disabled = false;
+                }
+
+                sendChatBtn.addEventListener("click", sendChatMessage);
+                chatInput.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") {
+                        sendChatMessage();
+                    }
+                });
+            }
+                });
+            }
+        });
+    </script>
 </body>
 </html>
+
+
 
 

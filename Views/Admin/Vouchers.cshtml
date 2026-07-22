@@ -1,0 +1,124 @@
+@model List<Web.Models.Voucher>
+
+@{
+    ViewData["Title"] = "Quản lý Mã giảm giá & Voucher - Admin";
+}
+
+<div class="container py-4">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-ticket-perforated-fill text-info me-2"></i> Quản Lý Voucher Khuyến Mãi</h2>
+            <p class="text-muted mb-0">Tạo mã giảm giá tiền mặt, giảm % đơn hàng và miễn phí vận chuyển (Freeship)</p>
+        </div>
+        <a asp-action="CreateVoucher" class="btn btn-info text-white rounded-pill px-4 font-bold shadow-sm">
+            <i class="bi bi-plus-circle me-1"></i> Tạo Voucher Mới
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="bg-dark text-white">
+                    <tr>
+                        <th scope="col" class="ps-4">Mã Voucher</th>
+                        <th scope="col">Tiêu Đề Chương Trình</th>
+                        <th scope="col">Loại Giảm Giá</th>
+                        <th scope="col">Mức Giảm</th>
+                        <th scope="col">Đơn Tối Thiểu</th>
+                        <th scope="col">Giảm Tối Đa</th>
+                        <th scope="col">Hạn Sử Dụng</th>
+                        <th scope="col" class="text-center" width="80">Xóa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <span class="badge bg-primary fs-6 font-monospace px-3 py-2 rounded-pill">
+                                        @item.Code
+                                    </span>
+                                </td>
+                                <td>
+                                    <strong class="text-dark">@item.Title</strong>
+                                </td>
+                                <td>
+                                    @if (item.DiscountType == "Shipping")
+                                    {
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle">🚚 Giảm Ship cố định</span>
+                                    }
+                                    else if (item.DiscountType == "ShippingPercent")
+                                    {
+                                        <span class="badge bg-success text-white border border-success">🚚 Giảm Ship theo %</span>
+                                    }
+                                    else if (item.DiscountType == "Percent")
+                                    {
+                                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle">🏷️ Giảm theo %</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-info-subtle text-info border border-info-subtle">💵 Giảm tiền mặt</span>
+                                    }
+                                </td>
+                                <td>
+                                    <strong class="text-danger">
+                                        @(item.DiscountType == "Percent" || item.DiscountType == "ShippingPercent" ? $"{item.DiscountValue}%" : $"{item.DiscountValue:N0} VNĐ")
+                                    </strong>
+                                </td>
+                                <td class="text-muted">
+                                    @item.MinOrderAmount.ToString("N0") VNĐ
+                                </td>
+                                <td>
+                                    @(item.MaxDiscountAmount.HasValue && item.MaxDiscountAmount.Value > 0 ? $"{item.MaxDiscountAmount.Value:N0} VNĐ" : "—")
+                                </td>
+                                <td class="small text-muted">
+                                    @item.ExpiryDate.ToString("dd/MM/yyyy")
+                                </td>
+                                <td class="text-center">
+                                    <button type="button" onclick="confirmDeleteVoucher(@item.Id)" class="btn btn-sm btn-outline-danger border-0" title="Xóa Voucher">
+                                        <i class="bi bi-trash fs-5"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">Chưa có mã voucher nào. Nhấn nút "Tạo Voucher Mới" để thêm!</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<form id="postActionForm" method="post" style="display:none;">
+    @Html.AntiForgeryToken()
+</form>
+
+@section Scripts {
+    <script>
+        function confirmDeleteVoucher(voucherId) {
+            Swal.fire({
+                title: 'Xác nhận xóa Voucher?',
+                text: "Mã voucher này sẽ bị xóa hoàn toàn khỏi hệ thống!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Đồng ý xóa',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    var form = document.getElementById('postActionForm');
+                    form.action = '/Admin/DeleteVoucher/' + voucherId;
+                    form.submit();
+                }
+            });
+        }
+    </script>
+}

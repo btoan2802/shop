@@ -1,41 +1,54 @@
 @model List<Web.Models.Product>
 
 @{
-    ViewData["Title"] = "Tất cả sản phẩm - FlycamStore";
+    ViewData["Title"] = "Danh sách sản phẩm - FlycamStore";
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int totalItems = ViewBag.TotalItems ?? (Model?.Count ?? 0);
 }
 
-<div class="container py-4">
-    <!-- Breadcrumb & Header Banner -->
-    <div class="bg-white border rounded-4 p-4 mb-4 shadow-sm">
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb mb-2">
-                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none"><i class="bi bi-house me-1"></i> Trang chủ</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Sản phẩm</li>
-            </ol>
-        </nav>
-        
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-            <div>
-                <h2 class="fw-bold mb-1">🔥 Danh Sách Sản Phẩm Flycam</h2>
-                <p class="text-muted mb-0">Các dòng Flycam chính hãng mới nhất, chất lượng quay chụp chuẩn điện ảnh</p>
-            </div>
-            <div>
-                <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill font-bold">
-                    Tổng số: @Model.Count() sản phẩm
-                </span>
-            </div>
+<div class="product-page-header text-center text-white py-5 mb-5 bg-dark position-relative overflow-hidden">
+    <div class="container position-relative z-1 py-3">
+        <h1 class="display-4 fw-extrabold mb-2">TẤT CẢ SẢN PHẨM FLYCAM</h1>
+        <p class="lead text-light-50 mb-0">Khám phá bộ sưu tập thiết bị bay quay phim chuyên nghiệp chính hãng DJI & Phụ kiện cao cấp</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom">
+        <div>
+            <h4 class="fw-bold mb-0">Danh sách Flycam Nổi Bật</h4>
+            <span class="text-muted small">Hiển thị @Model?.Count / tổng số @totalItems sản phẩm</span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <select class="form-select form-select-sm rounded-pill px-3" style="width: 180px;" onchange="location = this.value;">
+                <option value="@Url.Action("Index", new { page = currentPage, sortBy = "newest" })" selected="@(ViewBag.SortBy == "newest" || string.IsNullOrEmpty(ViewBag.SortBy))">Sắp xếp: Mới nhất</option>
+                <option value="@Url.Action("Index", new { page = currentPage, sortBy = "price_asc" })" selected="@(ViewBag.SortBy == "price_asc")">Giá: Thấp đến Cao</option>
+                <option value="@Url.Action("Index", new { page = currentPage, sortBy = "price_desc" })" selected="@(ViewBag.SortBy == "price_desc")">Giá: Cao đến Thấp</option>
+                <option value="@Url.Action("Index", new { page = currentPage, sortBy = "best_seller" })" selected="@(ViewBag.SortBy == "best_seller")">Bán chạy nhất</option>
+            </select>
         </div>
     </div>
 
-    <!-- Product Grid -->
-    <div class="row g-4">
-        @if (Model != null && Model.Any())
-        {
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center py-5 bg-white border rounded-4 shadow-sm my-4">
+            <i class="bi bi-box-seam display-1 text-muted mb-3 d-block"></i>
+            <h4 class="fw-bold">Chưa có sản phẩm nào</h4>
+            <p class="text-muted">Vui lòng quay lại sau hoặc liên hệ bộ phận hỗ trợ.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4 mb-5">
             @foreach (var item in Model)
             {
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="product-card-modern">
-                        <div class="product-badge-group">
+                string displayImg = string.IsNullOrWhiteSpace(item.ImageUrl) ? "/images/products/flycam1.png" : item.ImageUrl;
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="product-card-modern h-100 d-flex flex-column">
+                        <div class="product-card-badge">
                             @if (item.IsFeatured)
                             {
                                 <span class="badge-hot">
@@ -46,12 +59,11 @@
 
                         <div class="product-img-wrapper">
                             <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id">
-                                @* <img src="@item.ImageUrl" alt="@item.Name" /> *@
-                                <img src="/images/products/flycam1.png" alt="@item.Name" />
+                                <img src="@displayImg" onerror="this.src='/images/products/flycam1.png'" alt="@item.Name" />
                             </a>
                         </div>
 
-                        <div class="product-card-body">
+                        <div class="product-card-body d-flex flex-column flex-fill">
                             <h5 class="product-title">
                                 <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id">@item.Name</a>
                             </h5>
@@ -64,7 +76,7 @@
                                 <span class="rating-count">(@item.ReviewCount)</span>
                             </div>
 
-                            <div class="price-box">
+                            <div class="price-box mt-auto">
                                 @if (item.OldPrice > item.Price)
                                 {
                                     <span class="old-price">@item.OldPrice.ToString("N0") đ</span>
@@ -91,25 +103,37 @@
                                 <button class="btn-add-cart add-cart-btn" data-id="@item.Id">
                                     <i class="bi bi-cart-plus"></i> Thêm
                                 </button>
-                                <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id" class="btn-buy-now">
-                                    Chi tiết
+                                <a asp-controller="Checkout" asp-action="BuyNow" asp-route-id="@item.Id" class="btn-buy-now text-decoration-none">
+                                    Mua ngay
                                 </a>
                             </div>
                         </div>
                     </div>
                 </div>
             }
-        }
-        else
+        </div>
+
+        <!-- Pagination Controls (10 items per page) -->
+        @if (totalPages > 1)
         {
-            <div class="col-12 text-center py-5">
-                <i class="bi bi-search fs-1 text-muted"></i>
-                <h4 class="mt-3">Không tìm thấy sản phẩm nào</h4>
-                <p class="text-muted">Vui lòng thử lại bằng từ khóa hoặc danh mục khác.</p>
-                <a asp-controller="Home" asp-action="Index" class="btn btn-primary rounded-pill px-4">
-                    Quay về trang chủ
-                </a>
-            </div>
+            <nav aria-label="Products Page Navigation" class="d-flex justify-content-center my-4">
+                <ul class="pagination pagination-lg">
+                    <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                        <a class="page-link rounded-start-pill" asp-action="Index" asp-route-page="@(currentPage - 1)" asp-route-sortBy="@ViewBag.SortBy">Trang trước</a>
+                    </li>
+
+                    @for (int i = 1; i <= totalPages; i++)
+                    {
+                        <li class="page-item @(i == currentPage ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-sortBy="@ViewBag.SortBy">@i</a>
+                        </li>
+                    }
+
+                    <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                        <a class="page-link rounded-end-pill" asp-action="Index" asp-route-page="@(currentPage + 1)" asp-route-sortBy="@ViewBag.SortBy">Trang sau</a>
+                    </li>
+                </ul>
+            </nav>
         }
-    </div>
-</div>
+    }
+</div>
