@@ -1,0 +1,459 @@
+﻿/* ==========================================================================
+   INTERCOM & DISCORD MODERN CHAT INTERFACE - STAFF SUPPORT PANEL
+   Clean, Premium, Glassmorphism, Micro-interactions, Fully Mobile Responsive
+   ========================================================================== */
+
+.admin-chat-wrapper {
+    display: flex;
+    height: 600px; /* Fixed height to guarantee it fits on all laptop/desktop screens without overflow */
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    margin: 10px auto 30px auto;
+    max-width: 1100px;
+    background: #ffffff;
+    border: 1px solid #eef2f6;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ----------------------------------------------------
+   1. SIDEBAR: CUSTOMER LIST (Dark Slate Theme)
+   ---------------------------------------------------- */
+.chat-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    background: #1e293b; /* Premium slate */
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #334155;
+}
+
+.sidebar-header {
+    padding: 18px 16px;
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #334155;
+    letter-spacing: 0.3px;
+}
+
+.sidebar-header i {
+    font-size: 1.15rem;
+    color: #6366f1;
+}
+
+.customer-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Custom Scrollbar for Sidebar */
+.customer-list::-webkit-scrollbar {
+    width: 4px;
+}
+.customer-list::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 10px;
+}
+
+.customer-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    position: relative;
+    border-left: 3px solid transparent;
+}
+
+.customer-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.customer-item.active {
+    background: rgba(99, 102, 241, 0.15);
+    border-left-color: #6366f1;
+}
+
+.customer-item .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+}
+
+.customer-item .info {
+    flex: 1;
+    min-width: 0;
+}
+
+.customer-item .name {
+    color: #f1f5f9;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.badge-new {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    display: inline-block;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 10px;
+    color: #64748b;
+    gap: 10px;
+    text-align: center;
+}
+
+.empty-state i {
+    font-size: 2rem;
+    color: #475569;
+}
+
+.empty-state p {
+    font-size: 0.8rem;
+    margin: 0;
+}
+
+/* ----------------------------------------------------
+   2. MAIN WORKSPACE (Flex Box Architecture)
+   ---------------------------------------------------- */
+.chat-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #f8fafc;
+    overflow: hidden;
+}
+
+.chat-empty-placeholder {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    gap: 12px;
+    padding: 40px;
+    text-align: center;
+}
+
+.chat-empty-placeholder i {
+    font-size: 4rem;
+    color: #cbd5e1;
+}
+
+.chat-empty-placeholder h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #475569;
+    margin: 0;
+}
+
+.chat-empty-placeholder p {
+    font-size: 0.85rem;
+    margin: 0;
+    color: #64748b;
+}
+
+.chat-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Chat Header */
+.chat-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+    z-index: 5;
+}
+
+.avatar-lg {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.2);
+}
+
+.chat-customer-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #0f172a;
+}
+
+.chat-status {
+    font-size: 0.78rem;
+    color: #10b981;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Chat Messages Box */
+.chat-messages-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f1f5f9;
+}
+
+.chat-messages-area::-webkit-scrollbar {
+    width: 5px;
+}
+.chat-messages-area::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* ----------------------------------------------------
+   3. BUBBLES (Optimized Width, Distinct Layout)
+   ---------------------------------------------------- */
+.msg {
+    display: flex;
+    width: 100%;
+}
+
+.msg-customer {
+    justify-content: flex-start;
+}
+
+.msg-support {
+    justify-content: flex-end;
+}
+
+.msg-bubble {
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    display: inline-block;
+    width: auto;
+}
+
+.msg-customer .msg-bubble {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-bottom-left-radius: 3px;
+    color: #1e293b;
+}
+
+.msg-support .msg-bubble {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+    border-bottom-right-radius: 3px;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.15);
+}
+
+.msg-sender {
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.msg-customer .msg-sender {
+    color: #4f46e5;
+}
+
+.msg-support .msg-sender {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.msg-bubble p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.msg-time {
+    font-size: 0.65rem;
+    display: block;
+    margin-top: 4px;
+    text-align: right;
+}
+
+.msg-customer .msg-time {
+    color: #94a3b8;
+}
+
+.msg-support .msg-time {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Sending / Status styles */
+.msg-sending .msg-bubble {
+    opacity: 0.65;
+}
+
+/* ----------------------------------------------------
+   4. INPUT Pinned to the Bottom
+   ---------------------------------------------------- */
+.chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+.chat-input-field {
+    flex: 1;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 0.88rem;
+    outline: none;
+    transition: all 0.2s ease;
+    background: #f8fafc;
+}
+
+.chat-input-field:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
+    background: #ffffff;
+}
+
+.send-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    border: none;
+    color: #ffffff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2);
+}
+
+.send-btn:hover {
+    transform: scale(1.05);
+}
+
+.send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ----------------------------------------------------
+   5. RESPONSIVE FOR MOBILE VIEWPORTS
+   ---------------------------------------------------- */
+@media (max-width: 768px) {
+    .admin-chat-wrapper {
+        flex-direction: column;
+        height: auto;
+        min-height: 80vh;
+        margin: 5px;
+        border-radius: 10px;
+    }
+
+    .chat-sidebar {
+        width: 100%;
+        height: 140px;
+        max-height: 140px;
+        border-right: none;
+        border-bottom: 1px solid #334155;
+    }
+
+    .sidebar-header {
+        padding: 10px 14px;
+    }
+
+    .customer-list {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .customer-item {
+        flex-direction: column;
+        align-items: center;
+        min-width: 80px;
+        padding: 6px;
+    }
+    
+    .customer-item::before {
+        left: 50%;
+        top: auto;
+        bottom: 0;
+        transform: translateX(-50%) scaleX(0.3);
+        width: 30px;
+        height: 2px;
+    }
+
+    .customer-item .name {
+        font-size: 0.78rem;
+        text-align: center;
+        width: 70px;
+    }
+
+    .customer-item .badge-new {
+        display: none;
+    }
+    
+    .customer-item .badge.bg-danger {
+        position: absolute;
+        top: 2px;
+        right: 12px;
+        margin: 0 !important;
+    }
+}

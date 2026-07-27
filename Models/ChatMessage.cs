@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Web.Models
 {
@@ -17,5 +17,7 @@ namespace Web.Models
         public DateTime SentDate { get; set; }
 
         public bool IsFromCustomer { get; set; }
+        public bool IsRead { get; set; }
     }
 }
+

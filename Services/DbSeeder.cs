@@ -59,13 +59,27 @@ namespace Web.Services
                         "  [ReceiverId] INT NULL," +
                         "  [Message] NVARCHAR(MAX) NOT NULL," +
                         "  [SentDate] DATETIME2 NOT NULL," +
-                        "  [IsFromCustomer] BIT NOT NULL" +
+                        "  [IsFromCustomer] BIT NOT NULL," +
+                        "  [IsRead] BIT NOT NULL DEFAULT 0" +
                         ");"
                     );
                 }
                 catch (Exception ex)
                 {
                     Console.WriteLine("Error creating ChatMessages table: " + ex.Message);
+                }
+
+                // Add IsRead column if table exists but column is missing
+                try
+                {
+                    context.Database.ExecuteSqlRaw(
+                        "IF OBJECT_ID('[ChatMessages]', 'U') IS NOT NULL AND COL_LENGTH('[ChatMessages]', 'IsRead') IS NULL " +
+                        "ALTER TABLE [ChatMessages] ADD [IsRead] BIT NOT NULL DEFAULT 0;"
+                    );
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error altering ChatMessages table for IsRead: " + ex.Message);
                 }
                 // Safely seed default Roles
                 try
@@ -208,4 +222,5 @@ namespace Web.Services
         }
     }
 }
+
 

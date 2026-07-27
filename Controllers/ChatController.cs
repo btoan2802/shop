@@ -31,11 +31,57 @@ namespace Web.Controllers
                 .Where(u => customerIds.Contains(u.Id))
                 .Select(u => new { u.Id, u.FullName, u.UserName })
                 .ToList()
-                .Select(u => new { u.Id, Name = u.FullName ?? u.UserName })
+                .Select(u => new { 
+                    u.Id, 
+                    Name = u.FullName ?? u.UserName,
+                    UnreadCount = _context.ChatMessages.Count(m => m.SenderId == u.Id && m.IsFromCustomer && !m.IsRead)
+                })
                 .ToList();
 
             ViewBag.Customers = customers;
             return View();
+        }
+
+        // GET /Chat/GetCustomerList - Load customer list dynamically for sidebar updates
+        [HttpGet]
+        public IActionResult GetCustomerList()
+        {
+            int? roleId = HttpContext.Session.GetInt32("RoleId");
+            if (roleId != 1 && roleId != 2)
+                return Json(new List<object>());
+
+            var customerIds = _context.ChatMessages
+                .Where(m => m.IsFromCustomer)
+                .Select(m => m.SenderId)
+                .Distinct()
+                .ToList();
+
+            var customers = _context.Users
+                .Where(u => customerIds.Contains(u.Id))
+                .Select(u => new { u.Id, u.FullName, u.UserName })
+                .ToList()
+                .Select(u => new { 
+                    u.Id, 
+                    name = u.FullName ?? u.UserName,
+                    unreadCount = _context.ChatMessages.Count(m => m.SenderId == u.Id && m.IsFromCustomer && !m.IsRead)
+                })
+                .ToList();
+
+            return Json(customers);
+        }
+
+        // GET /Chat/GetUnreadCount - Get total unread messages count for Employee/Admin
+        [HttpGet]
+        public IActionResult GetUnreadCount()
+        {
+            int? roleId = HttpContext.Session.GetInt32("RoleId");
+            if (roleId != 1 && roleId != 2)
+                return Json(new { count = 0 });
+
+            int count = _context.ChatMessages
+                .Count(m => m.IsFromCustomer && !m.IsRead);
+
+            return Json(new { count = count });
         }
 
         // GET /Chat/GetMessages?customerId=X - Load conversation history
@@ -57,6 +103,17 @@ namespace Web.Controllers
                     .Where(m => m.SenderId == customerId.Value || m.ReceiverId == customerId.Value)
                     .OrderBy(m => m.SentDate)
                     .ToList();
+
+                // Mark customer messages as read
+                var unread = messages.Where(m => m.IsFromCustomer && !m.IsRead).ToList();
+                if (unread.Any())
+                {
+                    foreach (var m in unread)
+                    {
+                        m.IsRead = true;
+                    }
+                    _context.SaveChanges();
+                }
             }
             else
             {
@@ -87,21 +144,22 @@ namespace Web.Controllers
             string? userName = HttpContext.Session.GetString("UserName");
 
             if (userId == null)
-                return Json(new { success = false, message = "Vui lòng đăng nhập để sử dụng tính năng chat." });
+                return Json(new { success = false, message = "Vui lÃ²ng Ä‘Äƒng nháº­p Ä‘á»ƒ sá»­ dá»¥ng tÃ­nh nÄƒng chat." });
 
             if (string.IsNullOrWhiteSpace(req.Message))
-                return Json(new { success = false, message = "Tin nhắn không được để trống." });
+                return Json(new { success = false, message = "Tin nháº¯n khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng." });
 
             bool isCustomer = roleId == 3 || roleId == null;
 
             var msg = new ChatMessage
             {
                 SenderId = userId.Value,
-                SenderName = userName ?? "Khách hàng",
+                SenderName = userName ?? "KhÃ¡ch hÃ ng",
                 ReceiverId = isCustomer ? null : req.CustomerId,
                 Message = req.Message.Trim(),
                 SentDate = DateTime.Now,
-                IsFromCustomer = isCustomer
+                IsFromCustomer = isCustomer,
+                IsRead = false
             };
             _context.ChatMessages.Add(msg);
             _context.SaveChanges();
@@ -118,11 +176,12 @@ namespace Web.Controllers
                     var autoReply = new ChatMessage
                     {
                         SenderId = 0,
-                        SenderName = "Hỗ trợ viên",
+                        SenderName = "Há»— trá»£ viÃªn",
                         ReceiverId = userId.Value,
-                        Message = "Cảm ơn bạn đã liên hệ! Bộ phận hỗ trợ của FlycamStore đã nhận được câu hỏi và sẽ liên hệ trực tiếp với bạn ngay.",
+                        Message = "Cáº£m Æ¡n báº¡n Ä‘Ã£ liÃªn há»‡! Bá»™ pháº­n há»— trá»£ cá»§a FlycamStore Ä‘Ã£ nháº­n Ä‘Æ°á»£c cÃ¢u há»i vÃ  sáº½ liÃªn há»‡ trá»±c tiáº¿p vá»›i báº¡n ngay.",
                         SentDate = DateTime.Now.AddSeconds(1),
-                        IsFromCustomer = false
+                        IsFromCustomer = false,
+                        IsRead = true
                     };
                     _context.ChatMessages.Add(autoReply);
                     _context.SaveChanges();
@@ -142,19 +201,20 @@ namespace Web.Controllers
             string? userName = HttpContext.Session.GetString("UserName");
 
             if (userId == null || (roleId != 1 && roleId != 2))
-                return Json(new { success = false, message = "Không có quyền." });
+                return Json(new { success = false, message = "KhÃ´ng cÃ³ quyá»n." });
 
             if (string.IsNullOrWhiteSpace(req.Message) || req.CustomerId <= 0)
-                return Json(new { success = false, message = "Dữ liệu không hợp lệ." });
+                return Json(new { success = false, message = "Dá»¯ liá»‡u khÃ´ng há»£p lá»‡." });
 
             var msg = new ChatMessage
             {
                 SenderId = userId.Value,
-                SenderName = userName ?? "Hỗ trợ viên",
+                SenderName = userName ?? "Há»— trá»£ viÃªn",
                 ReceiverId = req.CustomerId,
                 Message = req.Message.Trim(),
                 SentDate = DateTime.Now,
-                IsFromCustomer = false
+                IsFromCustomer = false,
+                IsRead = true
             };
             _context.ChatMessages.Add(msg);
             _context.SaveChanges();

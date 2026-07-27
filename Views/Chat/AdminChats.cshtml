@@ -1,0 +1,259 @@
+@{
+    ViewData["Title"] = "Quản lý Chat - Hỗ trợ khách hàng";
+}
+@using System.Collections
+
+<link rel="stylesheet" href="~/css/chat-admin.css" asp-append-version="true" />
+
+<div class="admin-chat-wrapper">
+    <!-- Sidebar: Danh sách khách hàng -->
+    <div class="chat-sidebar" id="chatSidebar">
+        <div class="sidebar-header">
+            <i class="bi bi-chat-dots-fill"></i>
+            <span>Tin nhắn khách hàng</span>
+        </div>
+        <div class="customer-list" id="customerList">
+            @{
+                var customers = ViewBag.Customers as IEnumerable<dynamic>;
+                if (customers == null || !customers.Any())
+                {
+                    <div class="empty-state">
+                        <i class="bi bi-inbox"></i>
+                        <p>Chưa có tin nhắn nào từ khách hàng</p>
+                    </div>
+                }
+                else
+                {
+                    foreach (var c in customers)
+                    {
+                        string custName = c.Name;
+                        string firstLetter = custName.Length > 0 ? custName[0].ToString().ToUpper() : "K";
+                        <div class="customer-item" data-id="@c.Id" data-name="@custName" onclick="openChat(@c.Id, '@Html.Raw(Html.Encode(custName))')">
+                            <div class="avatar">@firstLetter</div>
+                            <div class="info" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                                <div>
+                                    <span class="name">@custName</span>
+                                    <span class="badge-new">Có tin nhắn</span>
+                                </div>
+                                @if (c.UnreadCount > 0)
+                                {
+                                    <span class="badge bg-danger rounded-pill float-end" style="font-size: 0.75rem; margin-top:2px;">@c.UnreadCount</span>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+            }
+        </div>
+    </div>
+
+    <!-- Main: Khung hội thoại -->
+    <div class="chat-main" id="chatMain">
+        <div class="chat-empty-placeholder" id="emptyPlaceholder">
+            <i class="bi bi-chat-left-dots"></i>
+            <h4>Chọn một khách hàng để xem cuộc trò chuyện</h4>
+            <p>Tư vấn và hỗ trợ khách hàng trực tiếp qua đây</p>
+        </div>
+
+        <div class="chat-panel" id="chatPanel" style="display:none;">
+            <div class="chat-panel-header" id="chatPanelHeader">
+                <div class="avatar-lg" id="chatAvatarLg">K</div>
+                <div>
+                    <div class="chat-customer-name" id="chatCustomerName">Khách hàng</div>
+                    <div class="chat-status"><i class="bi bi-circle-fill" style="font-size:7px;color:#22c55e;"></i> Đang hoạt động</div>
+                </div>
+            </div>
+            <div class="chat-messages-area" id="chatMessagesArea"></div>
+            <div class="chat-input-area">
+                <input type="text" id="adminReplyInput" placeholder="Nhập tin nhắn tư vấn..." class="chat-input-field" />
+                <button class="send-btn" id="adminSendBtn" onclick="sendAdminReply()">
+                    <i class="bi bi-send-fill"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form id="af-form" style="display:none">
+    @Html.AntiForgeryToken()
+</form>
+
+@section Scripts {
+<script>
+    let selectedCustomerId = null;
+    let pollInterval = null;
+    let sidebarPollInterval = null;
+    let lastMsgCount = 0;
+
+    function getToken() {
+        return document.querySelector('#af-form input[name="__RequestVerificationToken"]')?.value || '';
+    }
+
+    function escHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function openChat(customerId, customerName) {
+        selectedCustomerId = customerId;
+        lastMsgCount = 0; // Reset message count to force redrawing on selection
+        
+        // Active class UI update
+        document.querySelectorAll('.customer-item').forEach(el => el.classList.remove('active'));
+        const item = document.querySelector(`.customer-item[data-id="${customerId}"]`);
+        if (item) item.classList.add('active');
+
+        document.getElementById('emptyPlaceholder').style.display = 'none';
+        document.getElementById('chatPanel').style.display = 'flex';
+        document.getElementById('chatCustomerName').textContent = customerName;
+        document.getElementById('chatAvatarLg').textContent = customerName.charAt(0).toUpperCase();
+
+        loadMessages();
+        loadCustomerList(); // Refresh sidebar list to remove or decrease unread count
+        
+        if (pollInterval) clearInterval(pollInterval);
+        pollInterval = setInterval(loadMessages, 3000);
+    }
+
+    async function loadCustomerList() {
+        try {
+            const res = await fetch("/Chat/GetCustomerList");
+            if (!res.ok) return;
+            const data = await res.json();
+            const list = document.getElementById("customerList");
+            if (!list) return;
+
+            if (data.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="bi bi-inbox"></i>
+                        <p>Chưa có tin nhắn nào từ khách hàng</p>
+                    </div>`;
+                return;
+            }
+
+            let html = '';
+            data.forEach(c => {
+                const firstLetter = c.name.length > 0 ? c.name.charAt(0).toUpperCase() : 'K';
+                const activeClass = selectedCustomerId === c.id ? 'active' : '';
+                const badgeHtml = c.unreadCount > 0 
+                    ? `<span class="badge bg-danger rounded-pill float-end" style="font-size: 0.75rem; margin-top:2px;">${c.unreadCount}</span>` 
+                    : '';
+                
+                const escapedName = escHtml(c.name).replace(/'/g, "\\'");
+
+                html += `
+                    <div class="customer-item ${activeClass}" data-id="${c.id}" data-name="${escapedName}" onclick="openChat(${c.id}, '${escapedName}')">
+                        <div class="avatar">${firstLetter}</div>
+                        <div class="info" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                            <div>
+                                <span class="name">${escHtml(c.name)}</span>
+                                <span class="badge-new">Có tin nhắn</span>
+                            </div>
+                            ${badgeHtml}
+                        </div>
+                    </div>`;
+            });
+            list.innerHTML = html;
+        } catch(e) { console.error('loadCustomerList error:', e); }
+    }
+
+    async function loadMessages() {
+        if (!selectedCustomerId) return;
+        try {
+            const res = await fetch(`/Chat/GetMessages?customerId=${selectedCustomerId}`);
+            if (!res.ok) return;
+            const data = await res.json();
+            const area = document.getElementById('chatMessagesArea');
+            
+            // Only update DOM if the message list length has changed
+            if (data.length !== lastMsgCount) {
+                const wasAtBottom = (area.scrollHeight - area.clientHeight) <= (area.scrollTop + 60);
+                area.innerHTML = '';
+                data.forEach(m => {
+                    const div = document.createElement('div');
+                    div.className = m.isFromCustomer ? 'msg msg-customer' : 'msg msg-support';
+                    div.innerHTML = `<div class="msg-bubble"><span class="msg-sender">${escHtml(m.senderName)}</span><p>${escHtml(m.message)}</p><span class="msg-time">${m.sentDate}</span></div>`;
+                    area.appendChild(div);
+                });
+                if (wasAtBottom) area.scrollTop = area.scrollHeight;
+                lastMsgCount = data.length;
+            }
+        } catch(e) { console.error('loadMessages error:', e); }
+    }
+
+    async function sendAdminReply() {
+        const input = document.getElementById('adminReplyInput');
+        const msg = input.value.trim();
+        if (!msg || !selectedCustomerId) return;
+
+        // Clear input instantly for instantaneous user experience
+        input.value = '';
+        input.focus();
+
+        const tempId = 'temp-' + Date.now();
+        const now = new Date();
+        const timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+
+        // Optimistically append support reply to UI immediately!
+        const area = document.getElementById('chatMessagesArea');
+        const div = document.createElement('div');
+        div.className = 'msg msg-support msg-sending';
+        div.id = tempId;
+        div.innerHTML = `
+            <div class="msg-bubble" style="opacity: 0.65;">
+                <span class="msg-sender">Hỗ trợ viên</span>
+                <p>${escHtml(msg)}</p>
+                <span class="msg-time" id="time-${tempId}">${timeStr} <i class="bi bi-clock"></i> Đang gửi...</span>
+            </div>`;
+        area.appendChild(div);
+        area.scrollTop = area.scrollHeight;
+        
+        // Temporarily increment lastMsgCount so that background load doesn't replace the temporary bubble instantly
+        lastMsgCount++;
+
+        try {
+            const res = await fetch('/Chat/ReplyMessage', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': getToken()
+                },
+                body: JSON.stringify({ message: msg, customerId: selectedCustomerId })
+            });
+            if (res.ok) {
+                // Update temporary element directly to sent state
+                const tempEl = document.getElementById(tempId);
+                if (tempEl) {
+                    const bubble = tempEl.querySelector('.msg-bubble');
+                    if (bubble) bubble.style.opacity = '1';
+                    const timeEl = document.getElementById('time-' + tempId);
+                    if (timeEl) timeEl.innerHTML = `${timeStr} <i class="bi bi-check2 text-light"></i> Đã gửi`;
+                }
+                
+                await loadCustomerList();
+            } else {
+                const timeEl = document.getElementById('time-' + tempId);
+                if (timeEl) timeEl.innerHTML = `<span class="text-danger">Lỗi gửi!</span>`;
+            }
+        } catch(e) {
+            console.error('sendReply error:', e);
+            const timeEl = document.getElementById('time-' + tempId);
+            if (timeEl) timeEl.innerHTML = `<span class="text-danger">Lỗi kết nối!</span>`;
+        }
+    }
+
+    document.getElementById('adminReplyInput')?.addEventListener('keydown', e => {
+        if (e.key === 'Enter') sendAdminReply();
+    });
+
+    // Start sidebar list polling on page load
+    document.addEventListener("DOMContentLoaded", () => {
+        loadCustomerList();
+        sidebarPollInterval = setInterval(loadCustomerList, 5000);
+    });
+</script>
+}

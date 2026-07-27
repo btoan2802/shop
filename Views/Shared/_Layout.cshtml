@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 @using Microsoft.AspNetCore.Http
 
 <html lang="vi">
@@ -386,6 +386,8 @@
         <i class="bi bi-arrow-up-short fs-4"></i>
     </button>
 
+    @if (Context.Session.GetInt32("RoleId") != 1 && Context.Session.GetInt32("RoleId") != 2)
+    {
     <!-- Floating Live Chat Widget -->
     <!-- Bubble -->
     <div id="liveChatBubble" class="bg-primary text-white rounded-circle shadow-lg d-flex align-items-center justify-content-center pulse-animation" style="position: fixed; bottom: 25px; right: 25px; width: 50px; height: 50px; z-index: 1040; cursor: pointer; transition: all 0.3s ease; background: #0284c7 !important;">
@@ -421,6 +423,7 @@
         </div>
     </div>
 
+    }
     <!-- Additional Custom Styles -->
     <style>
         .transition-social {
@@ -585,7 +588,22 @@
                     const text = chatInput.value.trim();
                     if (!text) return;
                     chatInput.value = "";
-                    sendChatBtn.disabled = true;
+                    chatInput.focus();
+
+                    const tempId = "temp-cust-" + Date.now();
+                    const now = new Date();
+                    const timeStr = now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+
+                    // Instantly append user message with faded styling and sending status
+                    const div = document.createElement("div");
+                    div.className = "chat-message user mb-2 text-end msg-sending";
+                    div.id = tempId;
+                    div.innerHTML = `<div class="d-inline-block p-2 rounded-3 bg-primary text-white text-start" style="opacity: 0.65;">` + escH(text) + `<div style="font-size: 0.62rem; opacity: 0.7; text-align: right; margin-top: 3px;" id="time-` + tempId + `">` + timeStr + ` <i class="bi bi-clock"></i> Đang gửi...</div></div>`;
+                    chatBody.appendChild(div);
+                    chatBody.scrollTop = chatBody.scrollHeight;
+
+                    // Temporarily increment message count so background fetch does not wipe it
+                    lastMsgCount++;
 
                     const tokenInput = document.querySelector("#csrf-token-container input[name='__RequestVerificationToken']");
                     const token = tokenInput ? tokenInput.value : "";
@@ -598,14 +616,22 @@
                         });
                         const data = await res.json();
                         if (data.success) {
-                            await loadChatHistory();
+                            // Update temporary element directly to sent state
+                            const tempEl = document.getElementById(tempId);
+                            if (tempEl) {
+                                const innerDiv = tempEl.querySelector("div");
+                                if (innerDiv) innerDiv.style.opacity = "1";
+                                const timeEl = document.getElementById("time-" + tempId);
+                                if (timeEl) timeEl.innerHTML = timeStr + ` <i class="bi bi-check2"></i> Đã gửi`;
+                            }
                         } else {
-                            appendMsg("He thong", data.message || "Loi gui tin nhan.", false);
+                            const timeEl = document.getElementById("time-" + tempId);
+                            if (timeEl) timeEl.innerHTML = `<span class="text-warning">Lỗi gửi</span>`;
                         }
                     } catch(e) {
-                        appendMsg("He thong", "Khong the ket noi. Vui long thu lai.", false);
+                        const timeEl = document.getElementById("time-" + tempId);
+                        if (timeEl) timeEl.innerHTML = `<span class="text-warning">Lỗi kết nối</span>`;
                     }
-                    sendChatBtn.disabled = false;
                 }
 
                 sendChatBtn.addEventListener("click", sendChatMessage);
@@ -613,7 +639,37 @@
                     if (e.key === "Enter") {
                         sendChatMessage();
                     }
-                });
+            // Staff Chat Unread Badge Polling
+            const isStaff = @(Context.Session.GetInt32("RoleId") == 1 || Context.Session.GetInt32("RoleId") == 2 ? "true" : "false");
+            if (isStaff) {
+                async function checkUnreadChatCount() {
+                    try {
+                        const res = await fetch("/Chat/GetUnreadCount");
+                        if (res.ok) {
+                            const data = await res.json();
+                            const badge = document.getElementById("navChatBadge");
+                            if (badge) {
+                                if (data.count > 0) {
+                                    badge.textContent = data.count;
+                                    badge.classList.remove("d-none");
+                                } else {
+                                    badge.classList.add("d-none");
+                                }
+                            }
+                            const cardBadge = document.getElementById("cardChatBadge");
+                            if (cardBadge) {
+                                if (data.count > 0) {
+                                    cardBadge.textContent = data.count;
+                                    cardBadge.classList.remove("d-none");
+                                } else {
+                                    cardBadge.classList.add("d-none");
+                                }
+                            }
+                        }
+                    } catch(e) {}
+                }
+                checkUnreadChatCount();
+                setInterval(checkUnreadChatCount, 5000);
             }
                 });
             }
@@ -621,6 +677,7 @@
     </script>
 </body>
 </html>
+
 
 
 
